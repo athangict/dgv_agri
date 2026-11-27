@@ -1,0 +1,124 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/indexAction
+ * 
+ */
+ 	$this->headTitle($this->title);
+?>
+<?php $minYear = date('Y', strtotime($minYear)); ?> 
+<div class="card">
+	<div class="card-header">
+		<div class="row">
+			<form method="post" action="<?php echo $this->url('productq', array('action'=>'index')); ?>"  enctype="multipart/form-data" >
+				<div class="form-group col-lg-2">
+					<label class="control-label" for="year">Year</label>
+					<select class="form-control" id="year" name="year" data-placeholder="Select" onchange='this.form.submit()'>
+						<option value=""></option>
+						<?php 
+							for($year=date('Y');$year>=$minYear;$year--):
+								$selected = ($year == $data['year'])?"selected":"";
+						?>
+							<option value="<?php echo $year;?>" <?php echo $selected;?> >
+								<?php echo $year;?> 
+							</option>
+						<?php endfor; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-2">
+					<label class="control-label" for="month">Month</label>
+					<select class="form-control" id="month" name="month" data-placeholder="Select" onchange='this.form.submit()'>
+						<option value="-1" <?php echo ($data['month'] == '-1')?'selected':'';?>>All</option>
+						<?php for($month=1; $month<=12; $month++):?>
+							<?php $selected = ($month == $data['month'])?'selected':'';?>
+							<option value="<?php echo $month;?>" <?php echo $selected; ?>>
+								<?php echo DateTime::createFromFormat('!m', $month)->format('F');?>
+							</option> 
+						<?php endfor;?>
+					</select>
+				</div>
+			</form>
+			<div class="col-lg-6">
+				<div class="clearfix">
+					<div class="btn-group pull-right">
+						<?php echo $this->button(2);?>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div>
+		<table class="table table-striped table-bordered table-hover" id="dataTables">
+			<thead>
+			<tr data-href="<?php echo $this->url('productq', array('action'=>'viewproductq', 'id'=>$row['id'])); ?>">
+
+					<th>#</th>
+					<th>Date</th>
+					<th>Crop</th>
+					<th>Product No</th>
+					<th>Field Quality</th>
+					<th>Harvested Quality</th>
+					<th>Size</th>
+					<th>Colour</th>
+					<th>Quantity (MT)</th>
+					<th>Remarks</th>
+					<th class="no-sort no-printpdf">Action</th>						
+				</tr>
+			</thead>
+			<tbody>
+				<?php $sl = count($production_results); ?>
+				<?php foreach($this->production_results as $row):?>
+					<tr>
+					<!-- <tr data-href="<?php echo $this->url('productq', array('action'=>'viewproductq', 'id'=>$row['id'])); ?>"> -->
+						<td><?php echo $sl--;?></td>
+						<td>
+							<b><?php echo $row['date'];?></b> &nbsp;&nbsp;&nbsp;
+							&nbsp;<?php $this->status($row['status']);?> 
+						</td>
+						<td><?php echo $this->cropObj->getColumn($row['crop'],'name');?></td>
+						<td><?php echo $row['product'];?></td> 
+						<td><?php echo ["Very Low", "Low", "Medium", "High", "Very High"][$row['field_quality']]; ?></td>
+						<td><?php echo ["Very Low", "Low", "Medium", "High", "Very High"][$row['harvested_quality']]; ?></td>
+						<td><?php echo ["Very Small", "Small", "Medium", "Big", "Very Big"][$row['size']]; ?></td>
+						<td><?php echo $row['color'] == 0 ? "Bad Colour" : "Good Colour"; ?></td>
+						<td><?php echo $row['quantity'];?></td>
+						<td><?php echo $row['remarks'];?></td>
+						<td class="action">
+							
+							<?php if($row['status']==2): echo $this->button(1,$row['id']); ?>
+							<a href="<?php echo $this->url('productq', array('action'=>'commitproductq', 'id'=>$row['id']));?>" class="btn-xs btn-success"> 
+								<i class="fa fa-thumbs-o-up"></i> Commit 
+							</a>
+							<?php endif;?>
+							
+						</td>								
+					</tr>
+				<?php endforeach;?>
+			</tbody>
+
+		</table>
+	</div>
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$('document').ready(function(){
+	$('#dataTables').DataTable({
+		"paging":   true,
+	});
+	$("tr[data-href]").each(function(){
+	$(this).find('td').not('td.action').each(function(){
+		$(this).css('cursor','pointer');
+		$(this).bind('click',function() {
+			window.document.location = $(this).closest('tr').attr("data-href");
+		});
+	});
+});
+
+	
+});
+</script>

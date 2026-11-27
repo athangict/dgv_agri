@@ -1,0 +1,88 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/viewporder
+ * 
+ */
+?>
+<?php 
+	foreach($marketing as $row ):
+		extract($row);
+	endforeach;
+?>
+<style>
+	.mytable tr th,.mytable tr td {
+		padding:5px;
+	}
+</style>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<form method="post" action="<?php echo $this->url('marketing', array('action' => 'viewmarketing')); ?>" >
+				<div class="widget-header">
+					<h5 class="widget-title lighter smaller">
+						# Marketing Details:<strong>&nbsp;&nbsp;<?php// echo $plan_no; ?></strong>&nbsp;
+					</h5>
+					<input type="hidden" name="porder" id="porder" value="<?php echo $id;?>" />
+					<div class="widget-toolbar hidden-xs">
+					</div>
+					<div class="widget-toolbar hidden-xs">
+						<div class="btn-list">
+								<?php //if($edit_option){ echo $this->button(2,$row['id']); }?>
+								<span data-bs-toggle='tooltip' data-bs-placement='top' title='PDF Print'>
+									<a class='btn btn-danger btn-xs' id="print">
+									<i class="ace-icon fa fa-file-pdf-o bigger-120"></i></a></span>
+							</div>
+			</div>
+				</div>
+			</form>
+			<div class="widget-body" id="print-content">
+				<div class="widget-main padding-12">
+					<div id="report-print">
+						<div class="row" id="convert-tb0">
+							<div class="col-lg-8" id="convert-tb1">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Date : <b class="red"><?php echo $this->dateformat($date); ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Items : <b class="red"><?php echo $items; ?> </b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Quantity Produced : <b class="red"><?php echo $quantityproduced; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Quantity Sold : <b class="red"><?php echo $quantitysold; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Processed Quantity Sold : <b class="red"><?php echo $quantityprocessed; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Remarks : <b class="red"><?php echo $remarks; ?></b>
+									</li>
+								</ul>
+							</div>
+						
+						</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function () {
+		$('#print').gentcpdf({
+		content: '#print-content',
+		src:"<?php echo $this->url('print', array('action' => 'index'));?>",
+		orentation:"P",
+		size: 'A4',
+	});
+});
+
+</script>

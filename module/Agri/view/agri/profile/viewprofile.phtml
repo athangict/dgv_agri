@@ -1,0 +1,156 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/viewporder
+ * 
+ */
+?>
+<?php 
+	foreach($profile as $row ):
+		extract($row);
+	endforeach;
+?>
+<style>
+	.mytable tr th,.mytable tr td {
+		padding:5px;
+	}
+</style>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<form method="post" action="<?php echo $this->url('profile', array('action' => 'viewprofile')); ?>" >
+				<div class="widget-header">
+					<h5 class="widget-title lighter smaller">
+						# Profile Details :&nbsp;
+						<!-- <?php $this->status($status);?> -->
+					</h5>
+					<input type="hidden" name="porder" id="porder" value="<?php echo $id;?>" />
+					<div class="widget-toolbar hidden-xs">
+					</div>
+					<div class="widget-toolbar hidden-xs">
+						<div class="btn-list">
+								<?php //if($edit_option){ echo $this->button(2,$row['id']); }?>
+								<span data-bs-toggle='tooltip' data-bs-placement='top' title='PDF Print'>
+									<a class='btn btn-danger btn-xs' id="print">
+									<i class="ace-icon fa fa-file-pdf-o bigger-120"></i></a></span>
+							</div>
+			</div>
+				</div>
+			</form>
+			<div class="widget-body" id="print-content">
+				<div class="widget-main padding-12">
+					<div id="report-print">
+						<div class="row" id="convert-tb0">
+							<div class="col-lg-8" id="convert-tb1">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Farm Name : <b class="red"><?php echo $name?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Farm ID : <b class="red"><?php echo $farm_id?></b>
+									</li>
+									
+								</ul>
+							</div>
+							<div class="col-lg-4" id="convert-tb2">
+								<ul class="list-unstyled spaced">
+								    <li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Location : <b class="red"><?php echo $this->locationObj->getColumn($location,'location'); ?> </b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Remarks : <b class="red"><?php echo $remarks; ?> </b>
+									</li>
+								</ul>
+							</div>
+
+
+							<div class="col-lg-4" id="convert-tb2">
+								<ul class="list-unstyled spaced">
+								    <li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Dzonkhag : <b class="red"><?php echo $this->dzongkhagObj->getColumn($row['dzongkhag'],'district');?> </b>
+									</li>
+									
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Village : <b class="red"><?php echo $this->villageObj->getColumn($row['village'],'village');?> </b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Gewog : <b class="red"><?php echo $this->gewogObj->getColumn($row['gewog'],'block');?> </b>
+									</li>
+								</ul>
+							</div>
+							
+						</div>
+		
+						<div class="col-lg-12">
+				<div class="clearfix">
+					<div class="btn-group pull-right">
+						<?php echo $this->button(2,$id);?>
+					</div>
+				</div>
+			</div>
+
+						<div class="space-6"></div>
+						<div class="row">
+							<div class="col-lg-12" >
+								<table class="table" style="border:2px solid #ddd;">
+									<thead>
+										<tr>
+											<th>Infrastructure</th>
+											<th>Geo Code</th>	
+											<th>Action</th>	
+										</tr>
+									</thead>
+									<tbody>
+										<?php //$sl = 1; 
+											foreach($profiledtls as $pdrow):
+											?>
+											<tr>
+												<!-- <td width=15><?php echo $sl++; ?></td> -->
+												<td><?php echo $pdrow['infra'];?></td>
+												<td><?php echo $pdrow['geo_code'];?></td>
+												<td class="action">
+													<div class="btn-group">
+													<?php echo $this->button(1,$pdrow['id']);?>
+													</div>
+												</td>	
+											</tr>
+										<?php endforeach;?>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-lg-7">
+						</div>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function () {
+		$('#print').gentcpdf({
+		content: '#print-content',
+		src:"<?php echo $this->url('print', array('action' => 'index'));?>",
+		orentation:"P",
+		size: 'A4',
+	});
+});
+
+</script>

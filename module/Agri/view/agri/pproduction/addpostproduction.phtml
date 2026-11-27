@@ -1,0 +1,361 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+?>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<div class="widget-header">
+				<h5 class="widget-title lighter smaller">
+					<i class="fa fa-asterisk"></i>&nbsp;&nbsp;Add Post Production
+				</h5>
+			</div><!-- end of widget-header -->
+			<div class="widget-body">
+				<div class="widget-main">
+					<form id="#form" method="post" action="<?php echo $this->url('pproduction', array('action' => 'addpostproduction')); ?>"  enctype="multipart/form-data" >    
+						<div class="row">	
+							
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="date" class="control-label">Date</label>
+									<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="date" id="date" type="text" placeholder=" Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="location" class="control-label">Location</label>
+									<select id="location" name="location" class="form-control" data-placeholder="Select" readonly>
+										<option value=""></option>	
+										<?php foreach ($location as $locs): ?>
+											<option value="<?php echo $locs['id'];?>" <?php echo ($source_locs==$locs['id'])?'selected':'';?> >
+												<?php echo $locs['location']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="product" class="control-label">Crop Production No.</label>
+									<select id="product" name="product" class="form-control" data-placeholder="Select" readonly>
+										<option value=""></option>	
+										<?php foreach ($product as $pro): ?>
+											<option value="<?php echo $pro['id'];?>" >
+												<?php echo $pro['product_no']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+
+							<!--<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="product" class="control-label">Crop Production No.</label>
+									<select id="product" name="product" class="form-control" data-placeholder="Select" readonly>
+										<option value=""></option>			
+									</select> 
+								</div>
+							</div>-->
+							
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="crop" class="control-label">Crop</label>
+									<select id="crop" name="crop" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+									</select>  
+								</div> 
+							</div>
+
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="harvesting" class="control-label">Harvesting</label>
+									<div class="date input-group" id="harvesting" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="harvesting" id="harvesting" type="text" placeholder="Harvesting Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="date" class="control-label">Cleaning</label>
+									<div class="date input-group" id="cleaning" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="cleaning" id="cleaning" type="text" placeholder="Cleaning Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="date" class="control-label">Grading</label>
+									<div class="date input-group" id="grading" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="grading" id="grading" type="text" placeholder="Grading Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="date" class="control-label">Processing</label>
+									<div class="date input-group" id="processing" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="processing" id="processing" type="text" placeholder="Processing Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="date" class="control-label">Packaging Date</label>
+									<div class="date input-group" id="packaging" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="packaging" id="packaging" type="text" placeholder="Packaging Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+
+							<!-- <div class="col-lg-3">
+								<div class="form-group">
+									<label for="pckmethod" class="control-label">Packaging Method</label>
+									<input type="text" class="form-control" name="pckmethod" id="pckmethod" placeholder="Packaging Method"/> 
+								</div>
+							</div>  -->
+
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="pckmethod" class="control-label">Packaging Method</label>
+									<select id="pckmethod" name="pckmethod" class="form-control" data-placeholder="Select" readonly>
+										<option value=""></option>	
+										<?php foreach ($method as $method): ?>
+											<option value="<?php echo $method['id'];?>" >
+												<?php echo $method['method']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="storage" class="control-label">Storage</label>
+									<div class="date input-group" id="storage" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="storage" id="storage" type="text" placeholder="Storage Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="quantity" class="control-label">Quantity (Kg)</label>
+									<input type="text" class="form-control" name="quantity" id="quantity" value="0.00" placeholder="Quantity"/> 
+								</div>
+							</div> 
+
+							<div class="col-lg-3">
+							<div class="form-group">
+										<label for="marketing" class="control-label">Marketing</label>
+										<div class="date input-group" id="marketing" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+											<input class="form-control span2" name="marketing" id="marketing" type="text" placeholder= "Marketing Date" value="<?php echo date('Y-m-d');?>" >
+											<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+										</div>
+									
+								    </div> 
+							</div>
+								   
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="other" class="control-label">Other</label>
+									<input type="text" class="form-control" name="other" id="other" value="0.00" placeholder="other"/> 
+								</div>
+							</div> 
+
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="damage" class="control-label">Damage</label>
+									<select id="damage" name="damage" class="form-control" data-placeholder="Select" >
+										<option value="-1"></option>
+										<?php foreach ($damage as $damages): ?>
+											<option value="<?php echo $damages['id'];?>" >
+												<?php echo $damages['damage_type']; ?>
+											</option>
+										<?php endforeach; ?>	
+									</select>  
+								</div> 
+							</div>
+
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="damagequantity" class="control-label"> Damage Quantity (Kg)</label>
+									<input type="text" class="form-control" name="damagequantity" id="damagequantity" value="0.00" placeholder="Quantity"/> 
+								</div>
+							</div> 
+							
+						
+							
+					    </div>
+						<div class="row">
+								<div class="col-lg-12">
+									<label class="control-label" for="remarks">Remarks: </label>
+									<textarea class="form-control" name="remarks" id="remarks"></textarea>
+								</div>
+							</div>
+
+							<br>
+							<div class="row"> 	
+								<div class="col-lg-9"> 
+									<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+									<button type="button" class="btn btn-warning" onclick="javascript:history.back();" ><i class="fa fa-times"></i> Cancel </button> 					
+								</div>
+							</div>
+					</form>	
+				</div><!-- widget widget-main -->
+			</div>  <!-- widget widget-body -->   
+		</div> <!-- widget widget-box --> 
+	</div><!-- col-lg-12 -->
+</div><!-- row -->
+
+<script type="text/javascript">	 
+$(function() {
+	$('#date').datepicker();
+	$('#harvesting').datepicker();
+	$('#cleaning').datepicker();
+	$('#grading').datepicker();
+	$('#processing').datepicker();
+	$('#marketing').datepicker();
+	$('#packaging').datepicker();
+	$('#storage').datepicker();
+	
+	$('#location').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('pproduction', array('action' => 'getproduct')); ?>",
+			{
+				location: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#product").html(data.products);	
+				$("#product").trigger('chosen:updated');
+
+			},
+			'json'
+		);	
+	});
+	
+	$('#product').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('pproduction', array('action' => 'getcrop')); ?>",
+			{
+				product_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#crop").html(data.crops);	
+				$("#crop").trigger('chosen:updated');
+
+			},
+			'json'
+		);	
+	});
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'po_date': {
+				validators: {
+					notEmpty: {
+						message: 'Please select PO date'
+					}
+				}
+			},
+			'supplier': {
+				validators: {
+					notEmpty: {
+						message: 'Please select supplier'
+					}
+				}
+			},
+			'activity': {
+				validators: {
+					notEmpty: {
+						message: 'Please select activity'
+					}
+				}
+			},
+			'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location'
+					}
+				}
+			}, 
+			'quantity[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide quantity'
+					}
+				}
+			},
+			'rate[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide rate'
+					}
+				}
+			},
+			'amount[]':{
+				validators:{
+					notEmpty:{
+						message:'Please provide amount'
+					},
+				},
+			},
+			'po_amount':{
+				validators:{
+					notEmpty:{
+						message:'Please provide Net PO Amount',
+					},
+				},
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	//$('#po_date').on('changeDate',function(){
+	//	$('form').formValidation('revalidateField', $(this).attr('id'));
+	//});
+});  
+$(document).ready(function() {
+        $('#damage').change(function() {
+            var selectedValue = $(this).val();
+            if (selectedValue == '-1') {
+                $('#damagequantity').closest('.form-group').hide();
+            } else {
+                $('#damagequantity').closest('.form-group').show();
+            }
+        });
+
+        // Trigger change event on page load (in case of preselected value)
+        $('#damage').trigger('change');
+    });    
+</script>

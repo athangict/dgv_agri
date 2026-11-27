@@ -1,0 +1,214 @@
+<?php
+/**
+ * View -- of FeedController/editfeedAction
+ */
+$this->headTitle($this->title);
+foreach ($breed as $row); // Assuming $breed is an array with a single row
+?>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-edit"></i>&nbsp;&nbsp;Edit Feed
+                </h5>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="form" method="post"
+                          action="<?php echo $this->url('feed', ['action' => 'editfeed', 'id' => $row['id']]); ?>"
+                          enctype="multipart/form-data">
+
+                        <div class="row">
+
+                             <!-- Date Field -->
+                             <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="date" class="control-label">Date</label>
+                                    <div class="date input-group" id="date" data-date="<?php echo date('Y-m-d'); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="date" id="date" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="feed_brand" class="control-label">Feed Brand</label>
+                                    <input type="text" class="form-control" name="feed_brand" id="feed_brand"
+                                           value="<?php echo $row['feed_brand']; ?>" placeholder="Enter feed brand">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="unit" class="control-label">Unit</label>
+                                    <input type="text" class="form-control" name="unit" id="unit"
+                                           value="<?php echo $row['unit']; ?>" placeholder="Enter unit">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="quantity" class="control-label">Quantity (Kg)</label>
+                                    <input type="text" class="form-control" name="quantity" id="quantity"
+                                           value="<?php echo $row['quantity']; ?>" placeholder="Enter quantity">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="cost" class="control-label">Cost (Nu)</label>
+                                    <input type="text" class="form-control" name="cost" id="cost"
+                                           value="<?php echo $row['cost']; ?>" placeholder="Enter cost">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="total_cost" class="control-label">Total Cost (Nu)</label>
+                                    <input type="text" class="form-control" name="total_cost" id="total_cost"
+                                           value="<?php echo $row['total_cost']; ?>" placeholder="Enter total cost">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="quantity_issued" class="control-label">Quantity Issued</label>
+                                    <input type="text" class="form-control" name="quantity_issued" id="quantity_issued"
+                                           value="<?php echo $row['quantity_issued']; ?>" placeholder="Enter issued quantity">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="balance" class="control-label">Balance</label>
+                                    <input type="text" class="form-control" name="balance" id="balance"
+                                           value="<?php echo $row['balance']; ?>" placeholder="Enter balance">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12">
+                                <label for="remarks" class="control-label">Remarks</label>
+                                <textarea class="form-control" name="remarks" id="remarks"
+                                          placeholder="Enter remarks"><?php echo $row['remarks'] ?? ''; ?></textarea>
+                            </div>
+                        </div>
+
+                        <div class="space-12"></div>
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa fa-check"></i> Update
+                                </button>
+                                <button type="button" class="btn btn-warning" onclick="javascript:history.back();">
+                                    <i class="fa fa-times"></i> Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div> <!-- /.widget-main -->
+            </div> <!-- /.widget-body -->
+        </div> <!-- /.widget-box -->
+    </div> <!-- /.col-lg-12 -->
+</div> <!-- /.row -->
+
+
+
+<script type="text/javascript">
+      $(function() {
+    $('#first_use_date').datepicker();
+    $('#date').datepicker();
+
+        // Optional: clicking the calendar icon also opens the datepicker
+        $('.input-group-addon').click(function () {
+            $('#date').datepicker('show');
+        });
+
+        const fv = FormValidation.formValidation(document.getElementById('form'), {
+            fields: {
+                date: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Date is required'
+                        }
+                    }
+                },
+                feed_brand: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Feed brand is required'
+                        }
+                    }
+                },
+                unit: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Unit is required'
+                        }
+                    }
+                },
+                quantity: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Quantity is required'
+                        },
+                        numeric: {
+                            message: 'Please enter a valid number'
+                        }
+                    }
+                },
+                cost: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Cost is required'
+                        },
+                        numeric: {
+                            message: 'Enter valid cost'
+                        }
+                    }
+                },
+                total_cost: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Total cost is required'
+                        },
+                        numeric: {
+                            message: 'Enter valid total cost'
+                        }
+                    }
+                },
+                quantity_issued: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Quantity issued is required'
+                        },
+                        numeric: {
+                            message: 'Enter valid quantity issued'
+                        }
+                    }
+                },
+                balance: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Balance is required'
+                        },
+                        numeric: {
+                            message: 'Enter valid balance'
+                        }
+                    }
+                }
+            },
+            plugins: {
+                trigger: new FormValidation.plugins.Trigger(),
+                bootstrap3: new FormValidation.plugins.Bootstrap3(),
+                submitButton: new FormValidation.plugins.SubmitButton(),
+                defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+            }
+        });
+
+        $('form select').chosen().change(function () {
+            fv.revalidateField($(this).attr('name'));
+        });
+    });
+</script>

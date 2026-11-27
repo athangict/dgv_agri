@@ -1,0 +1,158 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/viewporder
+ * 
+ */
+?>
+<?php 
+	foreach($pproduction as $row ):
+		extract($row);
+	endforeach;
+?>
+<style>
+	.mytable tr th,.mytable tr td {
+		padding:5px;
+	}
+</style>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<form method="post" action="<?php echo $this->url('pproduction', array('action' => 'viewpostproduct')); ?>" >
+				<div class="widget-header">
+					<h5 class="widget-title lighter smaller">
+						# PostProduction Details:<strong>&nbsp;&nbsp;<?php echo $pproduct_no; ?></strong>&nbsp;
+						<?php $this->status($status);?>
+					</h5>
+					<input type="hidden" name="porder" id="porder" value="<?php echo $id;?>" />
+					<div class="widget-toolbar hidden-xs">
+					</div>
+					<div class="widget-toolbar hidden-xs">
+						<div class="btn-list">
+								<?php //if($edit_option){ echo $this->button(2,$row['id']); }?>
+								<span data-bs-toggle='tooltip' data-bs-placement='top' title='PDF Print'>
+									<a class='btn btn-danger btn-xs' id="print">
+									<i class="ace-icon fa fa-file-pdf-o bigger-120"></i></a></span>
+							</div>
+			</div>
+				</div>
+			</form>
+			<div class="widget-body" id="print-content">
+				<div class="widget-main padding-12">
+					<div id="report-print">
+						<div class="row" id="convert-tb0">
+							<div class="col-lg-8" id="convert-tb1">
+								<ul class="list-unstyled spaced">
+								<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+									   Date : <b class="red"><?php echo $this->dateformat($date); ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Crop : <b class="red"><?php echo $this->itemObj->getColumn($crop,'name'); ?></b>
+									</li>
+									<!-- <li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Location : <b class="red"><?php echo $this->locationObj->getColumn($location,'location'); ?> </b>
+									</li> -->
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Harvesting Date: <b class="red"><?php echo $harvesting; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Cleaning Date: <b class="red"><?php echo $cleaning; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Grading Date: <b class="red"><?php echo $grading; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Processing Date: <b class="red"><?php echo $processing; ?></b>
+									</li>
+									
+								</ul>
+							</div>
+							<div class="col-lg-4" id="convert-tb2">
+								<ul class="list-unstyled spaced">
+									
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Packaging Date : <b class="red"><?php echo $packaging; ?> </b>
+									</li>
+									<!-- <li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Packaging Method : <b class="red"><?php echo $pckmethod; ?> </b>
+									</li> -->
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Packaging Method : <?php echo $this->methodObj->getColumn($pckmethod,'method'); ?></b>
+									</li>
+									
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Storage Date: <b class="purple"><?php echo $storage.' '; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Quantity: <b class="purple"><?php echo $quantity.''; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Damage: <b class="purple"><?php echo $this->damageObj->getColumn($row['damage'],'damage_type');?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Marketing Date: <b class="purple"><?php echo $marketing.''; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Damage Quantity: <b class="purple"><?php echo $damagequantity.''; ?></b>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-lg-12">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>Note: <b class="red"><?php echo $remarks;?> </b>
+									</li>
+								</ul>
+							</div>
+						</div>
+					
+					<div class="row">
+						<div class="col-lg-7">
+						</div>
+						<div class="col-lg-5" style="text-align: right">
+							<?php if($status == '2'): ?>
+								
+								<a href="<?php echo $this->url('pproduction', array('action'=>'commitpproduct', 'id'=>$id));?>" class="btn btn-success"> <i class="fa fa-thumbs-o-up"></i> Commit </a>
+							    <a href="<?php echo $this->url('pproduction', array('action'=>'editpostproduction', 'id'=>$id));?>" class="btn btn-primary"> <i class="fa fa-pencil"></i> Edit </a>
+								<?php endif;?>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function () {
+		$('#print').gentcpdf({
+		content: '#print-content',
+		src:"<?php echo $this->url('print', array('action' => 'index'));?>",
+		orentation:"P",
+		size: 'A4',
+	});
+});
+
+</script>

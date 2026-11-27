@@ -1,0 +1,224 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+ 
+?>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<div class="widget-header">
+				<h5 class="widget-title lighter smaller">
+					<i class="fa fa-asterisk"></i>&nbsp;&nbsp;Add Crop Production
+				</h5>
+			</div><!-- end of widget-header -->
+			<div class="widget-body">
+				<div class="widget-main">
+					<form id="#form" method="post" action="<?php echo $this->url('production', array('action' => 'addproduction')); ?>"  enctype="multipart/form-data" >    
+						<div class="row">	
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="date" class="control-label">Date</label>
+									<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="date" id="date" type="text" placeholder=" Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="location" class="control-label">Location</label>
+									<select id="location" name="location" class="form-control" data-placeholder="Select" readonly>
+										<option value=""></option>	
+										<?php foreach ($location as $locs): ?>
+											<option value="<?php echo $locs['id'];?>" <?php echo ($source_locs==$locs['id'])?'selected':'';?> >
+												<?php echo $locs['location']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="plan" class="control-label">Crop Planning</label>
+									<select id="plan" name="plan" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($plan as $plans): ?>
+											<option value="<?php echo $plans['id'];?>">
+												<?php echo $plans['plan_no']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="crop" class="control-label">Crop</label>
+									<select id="crop" name="crop" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+									</select>  
+								</div> 
+							</div>
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="area" class="control-label">Area (Ac)</label>
+									<input type="text" class="form-control" name="area" id="area" placeholder="Area"/> 
+								</div>
+							</div> 
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="seed_rate" class="control-label">Seed Rate</label>
+									<input type="text" class="form-control" name="seed_rate" id="seed_rate" placeholder="seed_rate" value="0"/> 
+								</div>
+							</div> 
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="activity" class="control-label">Activity</label>
+									<!-- <select id="activity" name="activity" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($activity as $activity): ?>
+											<option value="<?php echo $activity['id'];?>">
+												<?php echo $activity['activity']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select>  -->
+									<select id="activity" name="activity" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+									</select>  
+								</div>
+							</div>
+							<div class="col-lg-3">
+							<div class="form-group">
+									<label for="planting" class="control-label">Activity Date</label>
+									<div class="date input-group" id="planting" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="planting" id="planting" type="text" placeholder= Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div> 
+						</div>
+						<div class="row">
+							<div class="col-lg-12">
+								<label class="control-label" for="note">Note: </label>
+								<textarea class="form-control" name="note" id="note"></textarea>
+							</div>
+						</div>
+						<div class="space-12"></div>
+						<div class="row"> 	
+							<div class="col-lg-9"> 
+								<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+								<button type="button" class="btn btn-warning" onclick="javascript:history.back();" ><i class="fa fa-times"></i> Cancel </button> 					
+							</div>
+						</div>
+					</form>	
+				</div><!-- widget widget-main -->
+			</div>  <!-- widget widget-body -->   
+		</div> <!-- widget widget-box --> 
+	</div><!-- col-lg-12 -->
+</div><!-- row -->
+
+<script type="text/javascript">	 
+$(function() {
+	$('#date').datepicker();
+	$('#planting').datepicker();
+	$('#pd_date').datepicker();
+
+	$('#plan').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('production', array('action' => 'getplan')); ?>",
+			{
+				plan_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#crop").html(data.crops);	
+				$("#crop").trigger('chosen:updated');
+				$("#area").val(data.area);	
+				$("#activity").html(data.activity);	
+				$("#activity").trigger('chosen:updated');
+			},
+			'json'
+		);	
+	});
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'po_date': {
+				validators: {
+					notEmpty: {
+						message: 'Please select PO date'
+					}
+				}
+			},
+			'supplier': {
+				validators: {
+					notEmpty: {
+						message: 'Please select supplier'
+					}
+				}
+			},
+			'activity': {
+				validators: {
+					notEmpty: {
+						message: 'Please select activity'
+					}
+				}
+			},
+			'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location'
+					}
+				}
+			}, 
+			'quantity[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide quantity'
+					}
+				}
+			},
+			'rate[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide rate'
+					}
+				}
+			},
+			'amount[]':{
+				validators:{
+					notEmpty:{
+						message:'Please provide amount'
+					},
+				},
+			},
+			'po_amount':{
+				validators:{
+					notEmpty:{
+						message:'Please provide Net PO Amount',
+					},
+				},
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	//$('#po_date').on('changeDate',function(){
+	//	$('form').formValidation('revalidateField', $(this).attr('id'));
+	//});
+});      
+</script>

@@ -1,0 +1,169 @@
+<?php
+/**
+ * View -- of BreedController/editbreedAction
+ */
+$this->headTitle($this->title);
+foreach ($breed as $row);
+?>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-pencil"></i>&nbsp;&nbsp;Edit Breed
+                </h5>
+            </div><!-- end of widget-header -->
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="form" method="post"
+                        action="<?php echo $this->url('breed', ['action' => 'editbreed', 'id' => $row['id']]); ?>"
+                        enctype="multipart/form-data">
+                        <div class="row">
+                            <!-- Existing fields -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="date" class="control-label">Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" name="date" id="date"
+                                            value="<?php echo date('Y-m-d', strtotime($row['date'])); ?>"
+                                            placeholder="Enter date">
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- New date fields -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="calving_date" class="control-label">Calving Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" name="calving_date" id="calving_date"
+                                            value="<?php echo date('Y-m-d', strtotime($row['calving_date'])); ?>"
+                                            placeholder="Enter calving date">
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="milking_start" class="control-label">Milking Start</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" name="milking_start" id="milking_start"
+                                            value="<?php echo date('Y-m-d', strtotime($row['milking_start'])); ?>"
+                                            placeholder="Enter milking start date">
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="milking_end" class="control-label">Milking End</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" name="milking_end" id="milking_end"
+                                            value="<?php echo date('Y-m-d', strtotime($row['milking_end'])); ?>"
+                                            placeholder="Enter milking end date">
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional fields (cattle_no, breed, source, etc.) remain unchanged -->
+
+                            <div class="col-lg-12">
+                                <label class="control-label" for="remarks">Remarks</label>
+                                <textarea class="form-control" name="remarks" id="remarks"
+                                    placeholder="Remarks"><?php echo $row['remarks'] ?? ''; ?></textarea>
+                            </div>
+                        </div>
+
+                        <div class="space-12"></div>
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i>
+                                    Update</button>
+                                <button type="button" class="btn btn-warning" onclick="javascript:history.back();"><i
+                                        class="fa fa-times"></i> Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div><!-- /.widget-main -->
+            </div><!-- /.widget-body -->
+        </div><!-- /.widget-box -->
+    </div><!-- /.col-lg-12 -->
+</div><!-- /.row -->
+
+<!-- Include jQuery UI Datepicker assets if not already included -->
+<link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+<script src="//code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+<script type="text/javascript">
+$(function() {
+    // Attach jQuery UI Datepicker to all date fields
+    $('#date, #calving_date, #milking_start, #milking_end').datepicker({
+        dateFormat: 'yy-mm-dd',
+        changeMonth: true,
+        changeYear: true
+    });
+
+    // Optional: clicking the calendar icon also opens the datepicker
+    $('.input-group-addon').click(function() {
+        $(this).prev('input').datepicker('show');
+    });
+
+    // FormValidation setup
+    const fv = FormValidation.formValidation(document.getElementById('form'), {
+        fields: {
+            date: {
+                validators: {
+                    notEmpty: {
+                        message: 'Date is required'
+                    }
+                }
+            },
+            calving_date: {
+                validators: {
+                    notEmpty: {
+                        message: 'Calving date is required'
+                    }
+                }
+            },
+            milking_start: {
+                validators: {
+                    notEmpty: {
+                        message: 'Milking start date is required'
+                    }
+                }
+            },
+            milking_end: {
+                validators: {
+                    notEmpty: {
+                        message: 'Milking end date is required'
+                    }
+                }
+            },
+            // Other fields (cattle_no, breed, source, etc.) remain unchanged
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit()
+        }
+    });
+
+    $('form select').chosen().change(function() {
+        fv.revalidateField($(this).attr('name'));
+    });
+});
+</script>

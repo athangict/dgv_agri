@@ -1,0 +1,217 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+  foreach($pasture as $pastures);
+?>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<div class="widget-header">
+				<h5 class="widget-title lighter smaller">
+					<i class="fa fa-asterisk"></i>&nbsp;&nbsp;New Pasture
+				</h5>
+			</div><!-- end of widget-header -->
+			<div class="widget-body">
+				<div class="widget-main">
+					<form id="#form" method="post" action="<?php echo $this->url('pasture', array('action' => 'editpasture','id'=>$pastures['id'])); ?>"  enctype="multipart/form-data" >    
+						<div class="row">	
+						<div class="col-lg-3">
+                               <div class="form-group">
+									<label for="date" class="control-label">Date</label>
+									<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="date" id="date" type="text" placeholder= Date" value="<?php echo $pastures['date'];?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="location" class="control-label">Location</label>
+                                    <select id="location" name="location" class="form-control"
+                                        data-placeholder="Select">
+                                        <option value=""></option>
+                                        <?php foreach ($location as $locs): ?>
+                                        <option value="<?php echo $locs['id'];?>" <?php echo ($pastures['location']==$locs['id'])?'selected':'';?>>
+                                            <?php echo $locs['location']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+					
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="pasture_type" class="control-label">Pasture Type</label>
+									<select id="pasture_type" name="pasture_type" class="form-control" data-placeholder="Select">
+                                        <option value=""></option>
+                                        <?php foreach ($items as $item): ?>
+                                        <option value="<?php echo $item['id'];?>"  <?php echo ($pastures['pasture_type']==$item['id'])?'selected':'';?>>
+                                            <?php echo $item['name']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+								</div>
+							</div>
+							<div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="palatability" class="control-label">Palatability</label>
+                                    <select id="palatability" name="palatability" class="form-control" data-placeholder="Select">
+                                        <option value=""></option>
+                                        <?php foreach ($palatability as $palatability): ?>
+                                        <option value="<?php echo $palatability['id'];?>"  <?php echo ($pastures['palatability']==$palatability['id'])?'selected':'';?>>
+                                            <?php echo $palatability['palatability']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="area" class="control-label">Are(Ac)</label>
+									<input type="text" class="form-control" name="area" id="area" placeholder="area" value="<?php echo $pastures['area'];?>"/> 
+								</div>
+							</div> 
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="sowing_date" class="control-label">Sowing Date</label>
+									<div class="date input-group" id="sowing_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="sowing_date" id="sowing_date" type="text" placeholder= "Date" value="<?php echo $pastures['sowing_date'];?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="harvest_interval" class="control-label">Harvest Interval</label>
+									<input type="text" class="form-control" name="harvest_interval" id="harvest_interval" placeholder="harvest_interval" value="<?php echo $pastures['harvest_interval'];?>"/> 
+								</div>
+							</div> 
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="yield" class="control-label">Yield</label>
+									<input type="text" class="form-control" name="yield" id="yield" placeholder="yield" value="<?php echo $pastures['yield'];?>"/> 
+								</div>
+							</div> 
+							<div class="col-lg-12">
+                                <label class="control-label" for="remarks">Remarks </label>
+                                <textarea class="form-control" name="remarks" id="remarks" value="<?php echo $pastures['remarks'];?>"></textarea>
+                            </div>
+						</div>
+						<div class="space-12"></div>
+						<div class="row"> 	
+							<div class="col-lg-9"> 
+								<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+								<button type="button" class="btn btn-warning" onclick="javascript:history.back();" ><i class="fa fa-times"></i> Cancel </button> 					
+							</div>
+						</div>
+					</form>	
+				</div><!-- widget widget-main -->
+			</div>  <!-- widget widget-body -->   
+		</div> <!-- widget widget-box --> 
+	</div><!-- col-lg-12 -->
+</div><!-- row -->
+
+<script type="text/javascript">	 
+
+$(function() {
+	$('#date').datepicker();
+	$('#sowing_date').datepicker();
+
+
+	$('#types').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('planning', array('action' => 'getCrops')); ?>",
+			{
+				type_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#crop").html(data.crops);	
+				$("#crop").trigger('chosen:updated');
+			},
+			'json'
+		);	
+	});
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'date': {
+				validators: {
+					notEmpty: {
+						message: 'Please select date'
+					}
+				}
+			},
+			'pasture_type': {
+				validators: {
+					notEmpty: {
+						message: 'Please select pasture_type'
+					}
+				}
+			},
+			'palatability': {
+				validators: {
+					notEmpty: {
+						message: 'Please select palatability'
+					}
+				}
+			},
+			'area': {
+				validators: {
+					notEmpty: {
+						message: 'Please select area'
+					}
+				}
+			}, 
+			'sowing_date[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide sowing_date'
+					}
+				}
+			},
+			'harvest_interval[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide harvest_interval'
+					}
+				}
+			},
+			'yield[]':{
+				validators:{
+					notEmpty:{
+						message:'Please provide yield'
+					},
+				},
+			},
+			'po_amount':{
+				validators:{
+					notEmpty:{
+						message:'Please provide Net PO Amount',
+					},
+				},
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	//$('#po_date').on('changeDate',function(){
+	//	$('form').formValidation('revalidateField', $(this).attr('id'));
+	//});
+});      
+</script>

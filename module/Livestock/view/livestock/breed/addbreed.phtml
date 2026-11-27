@@ -1,0 +1,236 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+?>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-asterisk"></i>&nbsp;&nbsp;New Breed
+                </h5>
+            </div><!-- end of widget-header -->
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="#form" method="post"
+                        action="<?php echo $this->url('breed',array('action' => 'addbreed')); ?>" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-lg-3">
+                               <div class="form-group">
+                                    <label for="date" class="control-label">Date</label>
+                                    <div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                        <input class="form-control span2" name="date" id="date" type="text" placeholder= "Date" value="<?php echo date('Y-m-d');?>" >
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                     </div>
+                                 </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="location" class="control-label">Location</label>
+                                    <select id="location" name="location" class="form-control"
+                                        data-placeholder="Select">
+                                        <option value=""></option>
+                                        <?php foreach ($location as $locs): ?>
+                                        <option value="<?php echo $locs['id'];?>">
+                                            <?php echo $locs['location']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+
+                             <div class="col-lg-3">
+								<div class="form-group">
+									<label for="animal" class="control-label">Animal</label>
+									<select id="animal" name="animal" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+									</select>  
+								</div> 
+							</div>
+
+                            <div class="col-lg-3">
+								<div class="form-group">
+									<label for="breed" class="control-label">Breed</label>
+									<select id="breed" name="breed" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+										<?php foreach ($breed as $breeds): ?>
+											<option value="<?php echo $breeds['id'];?>" >
+												<?php echo $breeds['brand']; ?>
+											</option>
+										<?php endforeach; ?>	
+									</select>  
+								</div> 
+							</div>
+                           
+                            <div class="col-lg-3">
+								<div class="form-group">
+									<label for="source" class="control-label">Source</label>
+									<select id="source" name="source" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+										<?php foreach ($source as $sources): ?>
+											<option value="<?php echo $sources['id'];?>" >
+												<?php echo $sources['source']; ?>
+											</option>
+										<?php endforeach; ?>	
+									</select>  
+								</div> 
+							</div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="cost" class="control-label">Cost(Nu)</label>
+                                    <input type="text" class="form-control" name="cost" id="cost" placeholder="cost" value="0"/>
+                                </div>
+                            </div>
+
+                            <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="calving_no" class="control-label">Calving No</label>
+                                    <input type="text" class="form-control" name="calving_no" id="calving_no"
+                                        placeholder="calving_no" />
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="calving_date" class="control-label">Calving Date</label>
+                                    <div class="date input-group" id="calving_date"
+                                        data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="calving_date" id="calving_date"
+                                            type="text" placeholder="Date" value="<?php echo date('Y-m-d');?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="calf_sex" class="control-label">Calf Sex</label>
+                                    <input type="text" class="form-control" name="calf_sex" id="calf_sex"
+                                        placeholder="calf_sex" />
+                                </div>
+                            </div> -->
+
+                            <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="milking_start" class="control-label">Milking Start</label>
+                                    <div class="date input-group" id="milking_start"
+                                        data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="milking_start" id="milking_start"
+                                            type="text" placeholder="Date" value="<?php echo date('Y-m-d');?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="milking_end" class="control-label">Milking End</label>
+                                    <div class="date input-group" id="milking_end"
+                                        data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="milking_end" id="milking_end"
+                                            type="text" placeholder="Date" value="<?php echo date('Y-m-d');?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="milk_yield" class="control-label">Milk Yield</label>
+                                    <input type="text" class="form-control" name="milk_yield" id="milk_yield"
+                                        placeholder="milk_yield" />
+                                </div>
+                            </div> -->
+                            <div class="col-lg-12">
+                                <label class="control-label" for="remarks">Remarks: </label>
+                                <textarea class="form-control" name="remarks" id="remarks"></textarea>
+                            </div>
+                        </div>
+                        <div class="space-12"></div>
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+                                <button type="button" class="btn btn-warning" onclick="javascript:history.back();"><i
+                                        class="fa fa-times"></i> Cancel </button>
+                            </div>
+                        </div>
+                    </form>
+                </div><!-- widget widget-main -->
+            </div> <!-- widget widget-body -->
+        </div> <!-- widget widget-box -->
+    </div><!-- col-lg-12 -->
+</div><!-- row -->
+
+<script type="text/javascript">
+$(function() {
+    $('#date').datepicker();
+    $('#calving_date').datepicker();
+    $('#milking_start').datepicker();
+    $('#milking_end').datepicker();
+
+    $('#types').on('change', function() {
+        //alert($(this).val());
+        $.post(
+            "<?php echo $this->url('planning', array('action' => 'getCrops')); ?>", {
+                type_id: $(this).val(),
+            },
+            function(data) {
+                console.log(data);
+                $("#crop").html(data.crops);
+                $("#crop").trigger('chosen:updated');
+            },
+            'json'
+        );
+    });
+    /*** Form Validation of PO ***/
+    const fv = FormValidation.formValidation(document.getElementById('#form'), {
+        fields: {
+            'date': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select date'
+                    }
+                }
+            },
+            'breed': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select breed'
+                    }
+                }
+            },
+            'source': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select source'
+                    }
+                }
+            },
+            'location': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select location'
+                    }
+                }
+            },
+          
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+        },
+    }).on('core.element.validated', function(e) {
+        if (e.valid) {
+            $('div#' + e.field.replace('[]', '') + '_chosen').removeClass('is-invalid');
+            $('div#' + e.field.replace('[]', '') + '_chosen').addClass('is-valid');
+        } else {
+            $('div#' + e.field.replace('[]', '') + '_chosen').removeClass('is-valid');
+            $('div#' + e.field.replace('[]', '') + '_chosen').addClass('is-invalid');
+        }
+    });
+    //$('#po_date').on('changeDate',function(){
+    //	$('form').formValidation('revalidateField', $(this).attr('id'));
+    //});
+});
+</script>

@@ -1,0 +1,132 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+  foreach($profile as $pro);
+?>
+<form id="#form" method="post" action="<?php echo $this->url('profile', array('action' => 'editprofile','id'=>$id)); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> <?php echo $this->title; ?></h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">
+			<div class="panel-body">  
+				<div class="row">
+					<div class="col-lg-12">
+						<div  class="form-group">
+							<label for="name" class="control-label">Farm Name</label>
+							<input class="form-control" type="text" name="name" id="name" value="<?php echo $pro['name'];?>" placeholder="Farm Name " />
+						</div>
+						<div  class="form-group">
+							<label for="farm_id" class="control-label">Farm Id</label>
+							<input class="form-control" type="text" name="farm_id" id="farm_id" value="<?php echo $pro['farm_id'];?>" placeholder="Farm Id" />
+						</div>
+						<!-- <div  class="form-group">
+							<label for="status" class="control-label">Status</label>
+							<div class="radio">
+								<label>
+									<input class="ace" type="radio" name="status" id="status" value="1" checked />
+									<span class="lbl"> Yes </span>
+								</label>
+								<label>
+									<input class="ace" type="radio" name="status" id="status" value="0" />
+									<span class="lbl"> No </span>
+								</label>
+							</div>
+						</div> -->
+						<div class="form-group">
+							<label for="location" class="control-label">Location</label>
+							<select id="location" name="location" class="form-control" data-placeholder="Select" >
+								<option value=""></option>	
+								<?php foreach ($location as $locs): ?>
+									<option value="<?php echo $locs['id'];?>" <?php echo ($pro['location']==$locs['id'])?'selected':'';?>>
+										<?php echo $locs['location']; ?>
+									</option>
+								<?php endforeach; ?>								
+							</select> 
+						</div>
+						<!-- <div  class="form-group">
+							<label for="infra" class="control-label">Infrastructure</label>
+							<input class="form-control" type="text" name="infra" id="infra" value="<?php echo $pdtls['infra'];?>" placeholder="Farm Id" />
+						</div>
+						<div  class="form-group">
+							<label for="geo_code" class="control-label">Geo Code</label>
+							<input class="form-control" type="text" name="geo_code" id="geo_code" value="<?php echo $pdtls['geo_code'];?>" placeholder="Farm Id" />
+						</div> -->
+						<div class="form-group">
+							<label class="control-label" for="remarks">Remarks: </label>
+							<!-- <textarea class="form-control" name="remarks" id="remarks"></textarea> -->
+							<input class="form-control" type="text" name="remarks" id="remarks" value="<?php echo $pro['remarks'];?>" placeholder="remarks" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+		<button type="submit" class="btn btn-success"><i class="ace-icon fa fa-check"></i>Save</button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal"><i class="ace-icon fa fa-times"></i>Cancel</button> 
+    </div>
+</form>
+<script type="text/javascript">	 
+$(function() {
+	//$('#tender_date').datepicker();
+	//$('#quotation_date').datepicker();
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'name': {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Farm Name'
+					}
+				}
+			},
+			'activity': {
+				validators: {
+					notEmpty: {
+						message: 'Please select activity'
+					}
+				}
+			},
+			'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location'
+					}
+				}
+			}, 
+			'quantity[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide quantity'
+					}
+				}
+			},
+		
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	$('form select').chosen().change(function () {
+		fv.revalidateField($(this).attr('name'));
+	});
+	//$('#po_date').on('changeDate',function(){
+	//	$('form').formValidation('revalidateField', $(this).attr('id'));
+	//});
+});      
+</script>

@@ -1,0 +1,249 @@
+<?php
+/**
+ * View -- of BreedController/editbreedAction
+ */
+$this->headTitle($this->title);
+foreach ($breed as $row);
+?>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-pencil"></i>&nbsp;&nbsp;Edit Breed
+                </h5>
+            </div><!-- end of widget-header -->
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="form" method="post"
+                        action="<?php echo $this->url('breed', ['action' => 'editbreed', 'id' => $row['id']]); ?>"
+                        enctype="multipart/form-data">
+                        <div class="row">
+
+                            <!-- Date Fields -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="date" class="control-label">Date</label>
+                                    <div class="date input-group" id="date" data-date="<?php echo date('Y-m-d',($row['date'])); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="date" id="date" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="calving_date" class="control-label">Calving Date</label>
+                                    <div class="date input-group" id="calving_date" data-date="<?php echo date('Y-m-d',($row['calving_date'])); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="calving_date" id="calving_date" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div> -->
+
+
+                    <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="milking_start" class="control-label">Milking Start</label>
+                                    <div class="date input-group" id="milking_start" data-date="<?php echo date('Y-m-d',($row['milking_start'])); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="milking_start" id="milking_start" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                            <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="milking_end" class="control-label">Milking End</label>
+                                    <div class="date input-group" id="milking_end" data-date="<?php echo date('Y-m-d',($row['milking_end'])); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="milking_end" id="milking_end" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div> -->
+                            
+
+                            
+
+                            <!-- Other fields -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="cattle_no" class="control-label">Cattle No</label>
+                                    <input type="text" class="form-control" name="cattle_no" id="cattle_no"
+                                        value="<?php echo $row['cattle_no']; ?>" placeholder="Cattle No">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="breed" class="control-label">Breed</label>
+                                    <input type="text" class="form-control" name="breed" id="breed"
+                                        value="<?php echo $row['breed']; ?>" placeholder="Breed">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="source" class="control-label">Source</label>
+                                    <input type="text" class="form-control" name="source" id="source"
+                                        value="<?php echo $row['source']; ?>" placeholder="Source">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="cost" class="control-label">Cost (Nu)</label>
+                                    <input type="text" class="form-control" name="cost" id="cost"
+                                        value="<?php echo $row['cost']; ?>" placeholder="Cost">
+                                </div>
+                            </div>
+
+                            <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="calving_no" class="control-label">Calving No</label>
+                                    <input type="text" class="form-control" name="calving_no" id="calving_no"
+                                        value="<?php echo $row['calving_no']; ?>" placeholder="Calving No">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="calf_sex" class="control-label">Calf Sex</label>
+                                    <input type="text" class="form-control" name="calf_sex" id="calf_sex"
+                                        value="<?php echo $row['calf_sex']; ?>" placeholder="Calf Sex">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="milk_yield" class="control-label">Milk Yield</label>
+                                    <input type="text" class="form-control" name="milk_yield" id="milk_yield"
+                                        value="<?php echo $row['milk_yield']; ?>" placeholder="Milk Yield">
+                                </div>
+                            </div> -->
+
+                            <div class="col-lg-12">
+                                <label class="control-label" for="remarks">Remarks</label>
+                                <textarea class="form-control" name="remarks" id="remarks"
+                                    placeholder="Remarks"><?php echo $row['remarks'] ?? ''; ?></textarea>
+                            </div>
+                        </div>
+
+                        <div class="space-12"></div>
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i>
+                                    Update</button>
+                                <button type="button" class="btn btn-warning" onclick="javascript:history.back();"><i
+                                        class="fa fa-times"></i> Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div><!-- /.widget-main -->
+            </div><!-- /.widget-body -->
+        </div><!-- /.widget-box -->
+    </div><!-- /.col-lg-12 -->
+</div><!-- /.row -->
+
+
+
+<script type="text/javascript">
+$(document).ready(function() {
+    // Initialize datepickers
+    $('#date').datepicker({
+        format: 'yyyy-mm-dd',
+        autoclose: true
+    });
+
+    $('#calving_date').datepicker({
+        format: 'yyyy-mm-dd',
+        autoclose: true
+    });
+
+    $('#milking_start').datepicker({
+        format: 'yyyy-mm-dd',
+        autoclose: true
+    });
+
+    $('#milking_end').datepicker({
+        format: 'yyyy-mm-dd',
+        autoclose: true
+    });
+
+    // Initialize FormValidation
+    const fv = FormValidation.formValidation(document.getElementById('form'), {
+        fields: {
+            date: {
+                validators: {
+                    notEmpty: {
+                        message: 'Date is required'
+                    }
+                }
+            },
+            cattle_no: {
+                validators: {
+                    notEmpty: {
+                        message: 'Cattle number is required'
+                    }
+                }
+            },
+            breed: {
+                validators: {
+                    notEmpty: {
+                        message: 'Breed is required'
+                    }
+                }
+            },
+            source: {
+                validators: {
+                    notEmpty: {
+                        message: 'Source is required'
+                    }
+                }
+            },
+            cost: {
+                validators: {
+                    notEmpty: {
+                        message: 'Cost is required'
+                    },
+                    numeric: {
+                        message: 'Enter a valid number'
+                    }
+                }
+            },
+            calving_no: {
+                validators: {
+                    notEmpty: {
+                        message: 'Calving number is required'
+                    }
+                }
+            },
+            calf_sex: {
+                validators: {
+                    notEmpty: {
+                        message: 'Calf sex is required'
+                    }
+                }
+            },
+            milk_yield: {
+                validators: {
+                    notEmpty: {
+                        message: 'Milk yield is required'
+                    },
+                    numeric: {
+                        message: 'Enter a valid number'
+                    }
+                }
+            }
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit()
+        }
+    });
+});
+</script>

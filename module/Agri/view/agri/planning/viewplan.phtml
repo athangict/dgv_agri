@@ -1,0 +1,173 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/viewporder
+ * 
+ */
+?>
+<?php 
+	foreach($plan as $row ):
+		extract($row);
+	endforeach;
+?>
+<style>
+	.mytable tr th,.mytable tr td {
+		padding:5px;
+	}
+</style>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<form method="post" action="<?php echo $this->url('planning', array('action' => 'viewplan')); ?>" >
+				<div class="widget-header">
+					<h5 class="widget-title lighter smaller">
+						# Planning Details:<strong>&nbsp;&nbsp;<?php echo $plan_no; ?></strong>&nbsp;
+						<?php $this->status($status);?>
+					</h5>
+					<input type="hidden" name="porder" id="porder" value="<?php echo $id;?>" />
+					<div class="widget-toolbar hidden-xs">
+					</div>
+					<div class="widget-toolbar hidden-xs">
+						<div class="btn-list">
+								<?php //if($edit_option){ echo $this->button(2,$row['id']); }?>
+								<span data-bs-toggle='tooltip' data-bs-placement='top' title='PDF Print'>
+									<a class='btn btn-danger btn-xs' id="print">
+									<i class="ace-icon fa fa-file-pdf-o bigger-120"></i></a></span>
+							</div>
+			</div>
+				</div>
+			</form>
+			<div class="widget-body" id="print-content">
+				<div class="widget-main padding-12">
+					<div id="report-print">
+						<div class="row" id="convert-tb0">
+							<div class="col-lg-8" id="convert-tb1">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Planning no : <b class="red"><?php echo $plan_no; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Location : <b class="red"><?php echo $this->locationObj->getColumn($location,'location'); ?> </b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Crop : <b class="red"><?php echo $this->itemObj->getColumn($crop,'name'); ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										UOM : <b class="red"><?php echo $this->uomObj->getColumn($uom,'code'); ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Activity Date : <b class="red"><?php echo $planting; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Activity : <?php echo $this->activityObj->getColumn($activity,'activity'); ?></b>
+									</li>
+								</ul>
+							</div>
+							<div class="col-lg-4" id="convert-tb2">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Planning Date : <b class="red"><?php echo $this->dateformat($date); ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Types : <b class="red"><?php echo $this->groupObj->getColumn( $types, 'item_group'); ?> </b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Area: <b class="purple"><?php echo $area.' Ac'; ?></b>
+									</li>
+									
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Rate: <b class="green"><?php echo $rate;?></b>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-lg-12">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>Note: <b class="red"><?php echo $remarks;?> </b>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="space-6"></div>
+						<div class="row">
+							<div class="col-lg-12" >
+								<table class="table" style="width: 100%; border-collapse: collapse; border: 1px solid #ddd;">
+    <thead>
+        <tr style="background-color: #f9f9f9;">
+            <th style="font-weight: bold; width: 40px; text-align: center; padding: 8px; border: 1px solid #ddd;">SN</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Date</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Manure</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Manure Amt</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Fertilizer</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Fertilizer Amt</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Mulching</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Weeding</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Irrigation</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Harvest</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #ddd;">Remarks</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php 
+        $sl = 1;
+        foreach ($plandtls as $pdrow): 
+        ?>
+        <tr>
+            <td style="text-align: center; border: 1px solid #ddd;"><?php echo $sl++; ?></td>
+            <td style="text-align: center; border: 1px solid #ddd;"><?php echo $pdrow['pd_date']; ?></td>
+            <td style="text-align: center; border: 1px solid #ddd;"><?php echo $this->itemObj->getColumn($pdrow['manure'], 'name'); ?></td>
+            <td style="text-align: right; border: 1px solid #ddd;"><?php echo number_format($pdrow['manure_amt'], 2); ?></td>
+            <td style="text-align: center; border: 1px solid #ddd;"><?php echo $this->itemObj->getColumn($pdrow['fertilizer'], 'name'); ?></td>
+            <td style="text-align: right; border: 1px solid #ddd;"><?php echo number_format($pdrow['fertilizer_amt'], 2); ?></td>
+            <td style="text-align: center; border: 1px solid #ddd;"><?php echo ($pdrow['mulching'] == 1) ? 'Yes' : 'No'; ?></td>
+            <td style="text-align: center; border: 1px solid #ddd;"><?php echo ($pdrow['weeding'] == 1) ? 'Yes' : 'No'; ?></td>
+            <td style="text-align: center; border: 1px solid #ddd;"><?php echo ($pdrow['irrigation'] == 1) ? 'Yes' : 'No'; ?></td>
+            <td style="text-align: center; border: 1px solid #ddd;"><?php echo ($pdrow['harvest'] == 1) ? 'Yes' : 'No'; ?></td>
+            <td style="text-align: left; border: 1px solid #ddd;"><?php echo $pdrow['remarks']; ?></td>
+        </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-lg-7">
+						</div>
+						<div class="col-lg-5" style="text-align: right">
+							<?php if($status == '2'): ?>
+								
+								<a href="<?php echo $this->url('planning', array('action'=>'commitplan', 'id'=>$id));?>" class="btn btn-danger"> <i class="fa fa-thumbs-o-up"></i> Commit </a>
+								<a href="<?php echo $this->url('planning', array('action'=>'editplandtls', 'id'=>$row['id']));?>" class="btn btn-info"> <i class="fa fa-pencil-square-o"></i> Edit </a>
+							<?php endif;?>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function () {
+		$('#print').gentcpdf({
+		content: '#print-content',
+		src:"<?php echo $this->url('print', array('action' => 'index'));?>",
+		orentation:"P",
+		size: 'A4',
+	});
+});
+
+</script>

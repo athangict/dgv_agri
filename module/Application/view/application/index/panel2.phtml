@@ -1,0 +1,159 @@
+<?php
+/**
+ * View -- of Application/IndexController/panel2Action
+ * chophel@athang.com
+ */
+	$this->headTitle($title);
+	$period_name=$periodObj->getColumn($period_id,'period');
+?>
+<?php echo $this->tabs_helper(array(5)); ?>
+<div class="page-header">
+    <div class ="row">
+		<div class ="col-lg-6">
+			<h1>Dashboard</h1>
+		</div>
+	</div>
+</div>
+<div class ="row">
+	<form id="#form" method="post" action="<?php echo $this->url('application',array('action'=>'panel2')); ?>"  enctype="multipart/form-data" >
+			<div class="col-lg-2">
+				<label for="period" class="control-label"><b>Period</b> </label>
+				<select name="period" id="period" class="form-control" onchange='this.form.submit()'>
+					<option value=""></option>
+					<?php foreach($period as $periods):?>
+						<option value="<?php echo $periods['id'];?>" <?php echo ($period_id==$periods['id'])?'selected':'';?>>
+							<?php echo $periods['period']; ?>
+						</option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+		</form>
+	</div>
+	<br><!-- /.page-header -->
+<div class="page-body">
+	<div class="container-xl">
+		<div class="row row-deck row-cards">
+			<div class="col-lg-8">
+                <div class="card">
+                  	<div class="card-body">
+					<h3 class="card-title" align="center">Budget Vs Expenses</h3>
+						<div id="chart1"  class="canvas-chart" style="height: 400px;"></div>
+						<?php
+							$Target_budget = array();
+							$Acutal_expenses= array();
+							if($period_id==2){
+								foreach($this->targetObj->getDistinct('year') as $target):
+								 $budget = $this->targetObj->getColumn(array('year'=>$target,'period'=>$period_id), 'amount');
+								$budget=($budget)?$budget:0;
+							//print_r($budget);
+								array_push($Target_budget,array("label"=>$target,"y"=>$budget));
+								  $expenses = $this->tdetailObj->getSumExpense(
+                                    ['status' => 4, 'head' => [18,19,22,23,24,25,29,32,33]],$target,
+                                    'debit'
+                                );
+					
+								array_push($Acutal_expenses,array("label"=>$target,"y"=>$expenses));
+							endforeach;}
+							
+							else
+							{
+								foreach($subperiod as $m):
+									$budget = $this->targetObj->getColumn(array('year'=>date('Y'),'period'=>$period_id,'sub_period'=>$m['id']), 'amount');
+									$budget=($budget!=null)?$budget:0;
+								array_push($Target_budget,array("label"=>$m['sub_period'],"y"=>$budget));
+								$expenses = $this->tdetailObj->getSumExpenseByMonth(
+                                    ['status' => 4, 'head' => [18,19,22,23,24,25,29,32,33]],date('Y'),$m['id'],
+                                    'debit'
+                                );
+								array_push($Acutal_expenses,array("label"=>$m['sub_period'],"y"=>$expenses));
+								endforeach;
+							}
+						?>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+    $(function () {
+		var chart1 = new CanvasJS.Chart("chart1", {
+    animationEnabled: true,
+    exportEnabled: true,
+    exportFileName: "TotalTender",
+    theme: "light",
+    legend: {
+        verticalAlign: "bottom",
+        horizontalAlign: "center",
+    },
+    axisX: {
+        title: "<?php echo ($period_id==2)?'Year':'Month'; ?>",
+        interval: 1
+    },
+    axisY: {
+        title: "Amount"
+    },
+    data: [
+        {
+            type: "column",
+            toolTipContent: "Budget: {y}",
+            legendText: "Budget",
+           showInLegend: true,
+            //indexLabel: "{y}",
+            indexLabelPlacement: "outside",
+           // color: "#5491cb",
+            dataPoints: <?php echo json_encode($Target_budget, JSON_NUMERIC_CHECK); ?>
+        },
+        {
+            type: "column",
+            toolTipContent: "Actual Expenses: {y}",
+            legendText: "Actual Expenses",
+            showInLegend: true,
+           // indexLabel: "{y}",
+            indexLabelPlacement: "outside",
+          //  color: "#f19f17",
+            dataPoints: <?php echo json_encode($Acutal_expenses, JSON_NUMERIC_CHECK); ?>
+        }
+    ]
+});
+chart1.render();
+		/*var chart2 = new CanvasJS.Chart("chart2", {
+            animationEnabled: true,
+			exportFileName: "TotalTender",
+            exportEnabled: true,
+           legend: {
+                verticalAlign: "center",
+                horizontalAlign: "right",
+				
+             },
+			axisY: {
+				title: "No. of Tender"
+			},
+            theme: "light2",
+			axisX: { 
+				title:"<?php echo $period_name;?>",
+						interval: 1
+					},
+			data: [
+				{
+					type: "column",
+					toolTipContent: "Target Tender:{y}",
+					legendText: "Target Tender",
+					showInLegend: "true",
+					indexLabelPlacement: "outside",
+					dataPoints: <?php echo json_encode($Target_tender_awarded, JSON_NUMERIC_CHECK); ?>
+				},
+				{
+					type: "column",
+					toolTipContent: "Actual Tender:{y}",
+					legendText: "Actual Tender",
+					showInLegend: "true",
+				//	indexLabel: "#total",
+					indexLabelPlacement: "outside",
+					dataPoints: <?php echo json_encode($Acutal_tender_awarded, JSON_NUMERIC_CHECK); ?>
+				}
+            ]
+        });
+        chart2.render();*/
+	});
+</script>

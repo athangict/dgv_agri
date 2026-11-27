@@ -1,0 +1,262 @@
+<?php
+$this->headTitle($this->title);
+?>
+<?php
+foreach($plandtl as $plandtls):
+    extract($plandtls);
+endforeach;
+?>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-pencil"></i>&nbsp;Edit Details&nbsp;&nbsp;
+                </h5>
+            </div>
+
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="form" method="post"
+                        action="<?php echo $this->url('planning', array('action' => 'editplandtls', 'id' => $plandtls['id'] ?? '')); ?>"
+                        enctype="multipart/form-data">
+                        <input type="hidden" name="plan_id" id="plan_id" value="<?php echo $plan; ?>">
+                        <table class="table table-striped table-condensed" id="opening_details"
+                            style="border-top:2px solid #ddd;">
+                            <tbody>
+                                <?php if (!empty($plandtl)) : ?>
+                                <?php foreach ($plandtl as $index => $plandtls) : ?>
+                                <input type="hidden" name="id[]" id="id" value="<?php echo $plandtls['id']; ?>">
+                                <tr id="row-<?php echo $index; ?>">
+                                    <td class="col-lg-1 input-cell">
+                                        <div class="form-group">
+                                            <label for="pd_date" class="control-label">Date</label>
+                                            <div class="input-group datepicker-container">
+                                                <input type="text" class="form-control datepicker" id="pd_date"
+                                                    name="pd_date[]" placeholder="Date"
+                                                    value="<?php echo $plandtls['pd_date'] ?? date('Y-m-d'); ?>" readonly>
+                                              
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-1 input-cell">
+                                        <div class="form-group">
+                                            <label for="manure" class="control-label">Manure</label>
+                                            <select class="form-control tr_manure" name="manure[]" id="manure"
+                                                data-placeholder="Select">
+                                                <option value="0">No</option>
+                                                <?php foreach($item as $items):?>
+                                                <option value="<?php echo $items['id'];?>"
+                                                    <?php echo ($items['id']==$plandtls['manure'])?'selected':'';?>>
+                                                    <?php echo $items['name'];?>
+                                                </option>
+                                                <?php endforeach;?>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-1 input-cell">
+                                        <div class="form-group" id="item_container">
+                                            <label for="manure_amt" class="control-label">Manure Amt.</label>
+                                            <input type="text" class="form-control tr_manure_amt" name="manure_amt[]"
+                                                id="manure_amt" value="<?php echo $plandtls['manure_amt']; ?>">
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-2 input-cell">
+                                        <div class="form-group">
+                                            <label for="fertilizer" class="control-label">Fertilizer</label>
+                                            <select id="fertilizer" name="fertilizer[]"
+                                                class="form-control tr_fertilizer" data-placeholder="Select">
+                                                <option value="0">No</option>
+                                                <?php foreach($item as $items):?>
+                                                <option value="<?php echo $items['id'];?>"
+                                                    <?php echo ($items['id']==$plandtls['fertilizer'])?'selected':'';?>>
+                                                    <?php echo $items['name'];?>
+                                                </option>
+                                                <?php endforeach;?>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-1 input-cell">
+                                        <div class="form-group">
+                                            <label for="fertilizer_amt" class="control-label">Amt</label>
+                                            <input type="text" id="fertilizer_amt" name="fertilizer_amt[]"
+                                                class="form-control tr_fertilizer_amt" data-placeholder="Select"
+                                                value="<?php echo $plandtls['fertilizer_amt']; ?>">
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-1 input-cell">
+                                        <div class="form-group">
+                                            <label for="mulching" class="control-label">Mulching</label>
+                                            <select id="mulching" name="mulching" class="form-control" data-placeholder="Select" >
+                                                <option value="0" <?php echo ($plandtls['mulching']==0)?'selected':'';?>>No</option>
+                                                <option value="1"  <?php echo ($plandtls['mulching']==1)?'selected':'';?>>Yes</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-1 input-cell">
+                                        <div class="form-group">
+                                            <label for="weeding" class="control-label">Weeding</label>
+                                            <select id="weeding" name="weeding" class="form-control" data-placeholder="Select" >
+                                                <option value="0" <?php echo ($plandtls['weeding']==0)?'selected':'';?>>No</option>
+                                                <option value="1"  <?php echo ($plandtls['weeding']==1)?'selected':'';?>>Yes</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-1 input-cell">
+                                        <div class="form-group">
+                                            <label for="irrigation" class="control-label">Irrigation</label>
+                                            <select id="irrigation" name="irrigation[]"
+                                                class="form-control tr_irrigation" data-placeholder="Select">
+                                                <option value=""></option>
+                                                <?php foreach($iri as $iris):?>
+                                                <option value="<?php echo $iris['id'];?>"
+                                                    <?php echo ($iris['id']==$plandtls['irrigation'])?'selected':'';?>>
+                                                    <?php echo $iris['type'];?>
+                                                </option>
+                                                <?php endforeach;?>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-1 input-cell">
+                                        <div class="form-group">
+                                            <label for="harvest" class="control-label">Harvest</label>
+                                           <select id="harvest" name="harvest" class="form-control" data-placeholder="Select" >
+                                                <option value="0" <?php echo ($plandtls['harvest']==0)?'selected':'';?>>No</option>
+                                                <option value="1"  <?php echo ($plandtls['harvest']==1)?'selected':'';?>>Yes</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td class="col-lg-2 input-cell">
+                                        <div class="form-group">
+                                            <label for="remarks" class="control-label">Remarks</label>
+                                            <input type="text" class="form-control tr_remarks" placeholder="Remarks"
+                                                name="remarks[]" id="remarks"
+                                                value="<?php echo $plandtls['remarks']; ?>">
+                                        </div>
+                                    </td>
+
+                                </tr>
+                                <?php endforeach; ?>
+
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa fa-save"></i> &nbsp; Save Details
+                                </button>
+                                <a id="addRow" class="btn btn-success btn-xs pull-right">
+                                    <i class="fa fa-plus"></i> Add Row
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+$(function() {
+    $('.datepicker').datepicker({
+        format: 'yyyy-mm-dd',
+        autoclose: true,
+        todayHighlight: true
+    });
+});
+
+// Dynamic row addition and date picker initialization
+let rowId = $('#opening_details tbody tr').length || 0;
+
+$("#addRow").click(function() {
+    rowId++;
+
+    const newRow = `
+        <tr id="row-${rowId}">
+           <td class="col-lg-1 input-cell">
+   
+        
+        <div class="date input-group datepicker-container" id="datepicker"  data-date="<?php echo date('Y-m-d'); ?>" data-date-format="yyyy-mm-dd">
+            <input class="form-control span2 datepicker" name="pd_date[]" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>" readonly >
+          
+        </div>
+  
+</td>
+
+            <td>
+                <select class="form-control" name="manure[]">
+                    <option value="0">No</option>
+                    <?php foreach($item as $items): ?>
+                        <option value="<?php echo $items['id']; ?>"><?php echo $items['name']; ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </td>
+            <td>
+                <input type="text" name="manure_amt[]" class="form-control" value="0">
+            </td>
+            <td>
+                <select class="form-control" name="fertilizer[]">
+                    <option value="0">No</option>
+                    <?php foreach($item as $items): ?>
+                        <option value="<?php echo $items['id']; ?>"><?php echo $items['name']; ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </td>
+            <td>
+                <input type="text" name="fertilizer_amt[]" class="form-control" value="0">
+            </td>
+            <td>
+                <select class="form-control" name="mulching[]">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </td>
+            <td>
+                <select class="form-control" name="weeding[]">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </td>
+            <td>
+                <select class="form-control" name="irrigation[]">
+                    <option value="0">No</option>
+                    <?php foreach ($iri as $ir): ?>
+                        <option value="<?php echo $ir['id']; ?>"><?php echo $ir['type']; ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </td>
+            <td>
+                <select class="form-control" name="harvest[]">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </td>
+            <td>
+                <input type="text" name="remarks[]" class="form-control" placeholder="Remarks" />
+            </td>
+            <td>
+                <a class="btn btn-warning btn-xs delRow" style="margin-top:5px;"><i class="fa fa-times"></i></a>
+            </td>
+        </tr>
+    `;
+
+    $('#opening_details tbody').append(newRow);
+
+    // Re-initialize datepicker (optional)
+    $('.datepicker').datepicker({
+        format: 'yyyy-mm-dd',
+        autoclose: true,
+        todayHighlight: true
+    });
+});
+
+
+// Delete row functionality
+$(document).on('click', '.delRow', function() {
+    $(this).closest('tr').remove();
+
+});
+</script>

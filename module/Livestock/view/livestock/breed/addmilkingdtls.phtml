@@ -1,0 +1,100 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+?>
+<form id="#form" method="post" action="<?php echo $this->url('breed', array('action' => 'addmilkingdtls')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> <?php echo $this->title; ?></h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">
+			<div class="panel-body">  
+				<div class="row">
+					 <input type="hidden" name="breed_id" id="breed_id" value="<?php echo $breed_id;?>">
+				  <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="milking_date" class="control-label">Milking Date</label>
+                                    <div class="date input-group" id="milking_date"
+                                        data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="milking_date" id="milking_date"
+                                            type="text" placeholder="Date" value="<?php echo date('Y-m-d');?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="period" class="control-label">Period</label>
+                                    <select id="period" name="period" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+										<?php foreach ($period as $periods): ?>
+											<option value="<?php echo $periods['id'];?>" >
+												<?php echo $periods['milkingtime']; ?>
+											</option>
+										<?php endforeach; ?>	
+									</select>  
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="litre" class="control-label">Litre</label>
+                                    <input type="text" class="form-control" name="litre" id="litre"
+                                        placeholder="litre" />
+                                </div>
+                            </div> 
+
+							 <div class="col-lg-12">
+                            <div class="form-group">
+                                <label class="control-label" for="remarks">Remarks: </label>
+                                <textarea class="form-control" name="remarks" id="remarks"></textarea>
+                            </div>
+                        </div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+		<button type="submit" class="btn btn-success"><i class="ace-icon fa fa-check"></i>Save</button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal"><i class="ace-icon fa fa-times"></i>Cancel</button> 
+    </div>
+</form>
+<script type="text/javascript">	 
+$(function() {
+    $('#date').datepicker();
+    $('#calving_date').datepicker();
+    $('#milking_date').datepicker();
+    });
+$(function() {
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'damage_type': {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Damage Type'
+					}
+				}
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	$('form select').chosen().change(function () {
+		fv.revalidateField($(this).attr('name'));
+	});
+});      
+</script>

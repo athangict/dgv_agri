@@ -1,0 +1,101 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/viewporder
+ * 
+ */
+?>
+<?php 
+	foreach($feed as $row ):
+		extract($row);
+	endforeach;
+?>
+<style>
+	.mytable tr th,.mytable tr td {
+		padding:5px;
+	}
+</style>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<form method="post" action="<?php echo $this->url('feed', array('action' => 'viewfeed')); ?>" >
+				<div class="widget-header">
+					<h5 class="widget-title lighter smaller">
+						# Feed Details:<strong>&nbsp;&nbsp;</strong>&nbsp;
+						<?php $this->status($status);?>
+					</h5>
+					<input type="hidden" name="porder" id="porder" value="<?php echo $id;?>" />
+					<div class="widget-toolbar hidden-xs">
+					</div>
+					<div class="widget-toolbar hidden-xs">
+						<div class="btn-list">
+								<?php //if($edit_option){ echo $this->button(2,$row['id']); }?>
+								<span data-bs-toggle='tooltip' data-bs-placement='top' title='PDF Print'>
+									<a class='btn btn-danger btn-xs' id="print">
+									<i class="ace-icon fa fa-file-pdf-o bigger-120"></i></a></span>
+							</div>
+			</div>
+				</div>
+			</form>
+			<div class="widget-body" id="print-content">
+				<div class="widget-main padding-12">
+					<div id="report-print">
+						<div class="row" id="convert-tb0">
+							<div class="col-lg-8" id="convert-tb1">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Feed Brand : <b class="red"><?php echo $feed_brand; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Unit : <b class="red"><?php echo $unit; ?> </b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Quantity(kg) : <b class="red"><?php echo $quantity; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Cost(Nu) : <b class="red"><?php echo $cost; ?></b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Total Cost(Nu) : <b class="red"><?php echo $total_cost; ?></b>
+									</li>
+								</ul>
+							</div>
+							<div class="col-lg-4" id="convert-tb2">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Quantity Issued  : <b class="red"><?php echo $quantity_issued; ?> </b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Balance : <b class="red"><?php echo $balance; ?> </b>
+									</li>
+								</ul>
+							</div>
+							<div class="col-lg-12" style="text-align: right">
+								<?php if($status == '2'): ?>
+									<a href="<?php echo $this->url('feed', array('action'=>'commitfeed', 'id'=>$id));?>" class="btn btn-danger"> <i class="fa fa-thumbs-o-up"></i> Commit </a>
+								<?php endif;?>
+						</div>
+						</div>
+				</div>	
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function () {
+		$('#print').gentcpdf({
+		content: '#print-content',
+		src:"<?php echo $this->url('print', array('action' => 'index'));?>",
+		orentation:"P",
+		size: 'A4',
+	});
+});
+
+</script>

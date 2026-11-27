@@ -1,0 +1,406 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+?>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<div class="widget-header">
+				<h5 class="widget-title lighter smaller">
+					<i class="fa fa-asterisk"></i>&nbsp;&nbsp;New Crop Planning
+				</h5>
+			</div><!-- end of widget-header -->
+			<div class="widget-body">
+				<div class="widget-main">
+					<form id="#form" method="post" action="<?php echo $this->url('planning', array('action' => 'addplan')); ?>"  enctype="multipart/form-data" >    
+						<div class="row">	
+							<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="date" class="control-label">Date</label>
+									<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="date" id="date" type="text" placeholder= "Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="location" class="control-label">Location</label>
+									<select id="location" name="location" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($location as $locs): ?>
+											<option value="<?php echo $locs['id'];?>">
+												<?php echo $locs['location']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="types" class="control-label">Types</label>
+									<select id="types" name="types" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($itemGroup as $ig): ?>
+											<option value="<?php echo $ig['id'];?>">
+												<?php echo $ig['item_group']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="crop" class="control-label">Crop</label>
+									<select id="crop" name="crop" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+									</select>  
+								</div> 
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="landpreparation" class="control-label">Land Preparation</label>
+									<select id="landpreparation" name="landpreparation" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($landpreparation as $landpreparation): ?>
+											<option value="<?php echo $landpreparation['id'];?>">
+												<?php echo $landpreparation['method']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="area" class="control-label">Area (Ac)</label>
+									<input type="text" class="form-control" name="area" id="area" placeholder="Area"/> 
+								</div>
+							</div> 
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="uom" class="control-label">UOM</label>
+									<select id="uom" name="uom" class="form-control" data-placeholder="Select" required>
+										<option value=""></option>	
+										
+									</select> 
+								</div>
+							</div> 
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="rate" class="control-label">Seed Rate</label>
+									<input type="text" class="form-control" name="rate" id="rate" placeholder="Seed Rate"/> 
+								</div>
+							</div>
+							
+							<div class="col-lg-3">
+							<div class="form-group">
+									<label for="planting" class="control-label">Activity Date</label>
+									<div class="date input-group" id="planting" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="planting" id="planting" type="text" placeholder= "Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div> 
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="activity" class="control-label">Activity</label>
+									<select id="activity" name="activity" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($activity as $activity): ?>
+											<option value="<?php echo $activity['id'];?>">
+												<?php echo $activity['activity']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-lg-12"> 
+								<h4>Crop Planning Details</h4>
+								<div>
+								<table id="planning_field" class="table small-padding">
+								<tbody>
+									<tr>
+									<td class="col-lg-1 input-cell">	
+										<div class="form-group">
+									<label for="pd_date" class="control-label">Date</label>
+									<div class="date input-group" id="pd_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="pd_date[]" id="pd_date" type="text" placeholder= "Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+									</td>
+									<td class="col-lg-1 input-cell">
+											<div class="form-group">
+											<label for="manure" class="control-label">Manure</label>
+												<select class="form-control tr_manure" name="manure[]" id="manure" data-placeholder="Select">
+													<option value="0">No</option>
+													<?php foreach($item as $items):?>
+													<option value="<?php echo $items['id'];?>"><?php echo $items['name'];?>
+													</option>
+													<?php endforeach;?>
+												</select> 
+											</div>
+										</td>
+										<td class="col-lg-1 input-cell">
+											<div class="form-group" id="item_container">
+											<label for="manure_amt" class="control-label">Amt.</label>
+												<input type="text" class="form-control tr_manure_amt" name="manure_amt[]" id="manure_amt" value="0">
+											</div>
+										</td>
+										<td class="col-lg-1 input-cell">
+											<div class="form-group">
+											<label for="fertilizer" class="control-label">Fertilizer</label>
+												<select id="fertilizer" name="fertilizer[]" class="form-control tr_fertilizer" data-placeholder="Select">
+													<option value="0">No</option>
+													<?php foreach($item as $items):?>
+													<option value="<?php echo $items['id'];?>"><?php echo $items['name'];?>
+													</option>
+													<?php endforeach;?>
+												</select>
+											</div>
+										</td>
+										<td class="col-lg-1 input-cell">
+											<div class="form-group">
+											<label for="fertilizer_amt" class="control-label">Amt</label>
+												<input type="text" id="fertilizer_amt" name="fertilizer_amt[]" class="form-control tr_fertilizer_amt" data-placeholder="Select"  value="0">
+											</div>
+										</td>
+										<td class="col-lg-1 input-cell">
+											<div class="form-group">
+											<label for="mulching" class="control-label">Mulching</label>
+											<select id="mulching" name="mulching[]" class="form-control tr_mulching" data-placeholder="Select" >
+													<option value="0">No</option>
+													<option value="1">Yes</option>
+												</select>
+											</div>
+										</td>
+										<td class="col-lg-1 input-cell">
+											<div class="form-group">
+											<label for="weeding" class="control-label">Weeding</label>
+											<select id="weeding" name="weeding[]" class="form-control tr_weeding" data-placeholder="Select" >
+													<option value="0">No</option>
+													<option value="1">Yes</option>
+												</select>
+											</div>         
+										</td>
+										<td class="col-lg-1 input-cell">
+											<div class="form-group">
+												<label for="irrigation" class="control-label">Irrigation</label>
+												<select id="irrigation" name="irrigation" class="form-control" data-placeholder="Select" >
+													<option value="0">No</option>	
+													<?php foreach ($irrigation as $irrigation): ?>
+														<option value="<?php echo $irrigation['id'];?>">
+															<?php echo $irrigation['type']; ?>
+														</option>
+													<?php endforeach; ?>								
+												</select> 
+											</div>     
+										</td>
+										<td class="col-lg-1 input-cell">
+											<div class="form-group">
+											<label for="harvest" class="control-label">Harvest</label>
+											<select id="harvest" name="harvest[]" class="form-control tr_harvest" data-placeholder="Select" >
+													<option value="0">No</option>
+													<option value="1">Yes</option>
+												</select>
+											</div>         
+										</td>
+										<td class="col-lg-1 input-cell">
+											<div class="form-group">
+											<label for="remarks" class="control-label">Remarks</label>
+												<input type="text" class="form-control tr_remarks" placeholder="Remarks" name="remarks[]" id="remarks"/>
+											</div>
+										</td>
+									</tr> 
+								</tbody>
+								<table>
+								<div class="row"> 
+									<div class="col-lg-11"></div>
+									<button class="btn btn-xs btn-success" type="button"  onclick="planning_field();"> <span class="fa fa-plus-square" aria-hidden="true"> Add Row</span> </button>
+								</div>
+									<div class="clear"></div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-lg-12">
+								<label class="control-label" for="note">Note: </label>
+								<textarea class="form-control" name="note" id="note"></textarea>
+							</div>
+						</div>
+						<div class="space-12"></div>
+						<div class="row"> 	
+							<div class="col-lg-9"> 
+								<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+								<button type="button" class="btn btn-warning" onclick="javascript:history.back();" ><i class="fa fa-times"></i> Cancel </button> 					
+							</div>
+						</div>
+					</form>	
+				</div><!-- widget widget-main -->
+			</div>  <!-- widget widget-body -->   
+		</div> <!-- widget widget-box --> 
+	</div><!-- col-lg-12 -->
+</div><!-- row -->
+
+<script type="text/javascript">	 
+var room = 1;
+	function planning_field() {
+    room++;
+    var objTo = document.getElementById('planning_field');
+    var divtest = document.createElement('tr');
+    divtest.setAttribute('class', 'form-group removeclass' + room);
+    
+    divtest.innerHTML = 
+    '<tr><td class="col-lg-1 input-cell"><div class="form-group"><div class="date input-group" id="pd_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" ><input class="form-control span2 tr_pd_date" name="pd_date[]" id="pd_date" type="text" placeholder="Date"  ></div></td><td class="col-lg-1 input-cell"><div class="form-group"><select class="form-control tr_manure" name="manure[]" id="manure" data-placeholder="Select"><option value=""></option><?php foreach($item as $items):?><option value="<?php echo $items['id'];?>"><?php echo $items['name'];?></option><?php endforeach;?></select> </div></td><td class="col-lg-1 input-cell"><div class="form-group" id="item_container"><input type="text" class="form-control tr_manure_amt" name="manure_amt[]" id="manure_amt" value="0"></div></td><td class="col-lg-1 input-cell"><div class="form-group"><select id="fertilizer" name="fertilizer[]" class="form-control tr_fertilizer" data-placeholder="Select"><option value=""></option><?php foreach($item as $items):?><option value="<?php echo $items['id'];?>"><?php echo $items['name'];?></option><?php endforeach;?></select></div></td><td class="col-lg-1 input-cell"><div class="form-group"><input type="text" id="fertilizer_amt" name="fertilizer_amt[]" value="0" class="form-control tr_fertilizer_amt" data-placeholder="Select" ></div></td><td class="col-lg-1 input-cell"><div class="form-group"><select id="mulching" name="mulching[]" class="form-control tr_mulching" data-placeholder="Select" ><option value="0">No</option><option value="1">Yes</option></select></div></td><td class="col-lg-1 input-cell"><div class="form-group"><select id="weeding" name="weeding[]" class="form-control tr_weeding" data-placeholder="Select" ><option value="0">No</option><option value="1">Yes</option></select></div></td><td class="col-lg-1 input-cell"><div class="form-group"><select id="irrigation" name="irrigation[]" class="form-control tr_irrigation" data-placeholder="Select" ><option value="1">No</option><?php foreach($item as $items):?><option value="<?php echo $items['id'];?>"><?php echo $items['name'];?></option><?php endforeach;?></select> </div></td></select></div></td><td class="col-lg-1 input-cell"><div class="form-group"><select id="harvest" name="harvest[]" class="form-control tr_harvest" data-placeholder="Select" ><option value="0">No</option><option value="1">Yes</option></select></div></td><td class="col-lg-1 input-cell"><div class="form-group"><input type="text" class="form-control tr_remarks" placeholder="Remarks" name="remarks[]" id="remarks"/></div></td><td class="col-lg-1 input-cell"><div class="input-group-btn"><button class="btn btn-sm btn-danger" type="button" onclick="remove_planning_field(' + room + ');"><span class="glyphicon-minus" aria-hidden="true"></span></button></div></td></tr>';
+	objTo.appendChild(divtest);
+		$(divtest).find("#manure").select2();
+		$(divtest).find("#fertilizer").select2();
+		$('.tr_pd_date').datepicker();
+    
+	}
+	function remove_planning_field(rid) {
+	$('.removeclass' + rid).remove();
+	calculateTotalAmount()
+	
+	}
+	$(document).ready(function() {
+    // Initialize select2 on all current "item" dropdowns
+	var relatedItemElement = $(this).closest('tr').find('.tr_manure');
+	var relatedItemElement1 = $(this).closest('tr').find('.tr_fertilizer');
+	relatedItemElement.select2({
+        placeholder: "Select an item",
+        allowClear: true
+    });
+	relatedItemElement1.select2({
+        placeholder: "Select an item",
+        allowClear: true
+    });
+});
+$(function() {
+	$('#date').datepicker();
+	$('#planting').datepicker();
+	$('#pd_date').datepicker();
+
+	$('#types').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('planning', array('action' => 'getCrops')); ?>",
+			{
+				type_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#crop").html(data.crops);	
+				$("#crop").trigger('chosen:updated');
+			},
+			'json'
+		);	
+	});
+
+	$('#crop').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('planning', array('action' => 'getuom')); ?>",
+			{
+				crop_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#uom").html(data.uoms);	
+				$("#uom").trigger('chosen:updated');
+			},
+			'json'
+		);	
+	});
+	
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'date': {
+				validators: {
+					notEmpty: {
+						message: 'Please select  date'
+					}
+				}
+			},
+			'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location'
+					}
+				}
+			},
+			'types': {
+				validators: {
+					notEmpty: {
+						message: 'Please select types'
+					}
+				}
+			},
+			'crop': {
+				validators: {
+					notEmpty: {
+						message: 'Please select crop'
+					}
+				}
+			}, 
+			'landpreparation': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide landpreparation'
+					}
+				}
+			},
+			'area': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide Area'
+					}
+				}
+			},
+			'rate':{
+				validators:{
+					notEmpty:{
+						message:'Please provide rate'
+					},
+				},
+			},
+			'planting':{
+				validators:{
+					notEmpty:{
+						message:'Please provide activity date ',
+					},
+				},
+			},
+			'activity':{
+				validators:{
+					notEmpty:{
+						message:'Please provide activity ',
+					},
+				},
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	//$('#po_date').on('changeDate',function(){
+	//	$('form').formValidation('revalidateField', $(this).attr('id'));
+	//});
+});      
+</script>

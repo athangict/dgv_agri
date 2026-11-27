@@ -1,0 +1,181 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/editporderAction
+ */
+$this->headTitle($this->title);
+foreach ($processing as $row);
+?>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-asterisk"></i>&nbsp;&nbsp;Edit Processing
+                </h5>
+            </div><!-- end of widget-header -->
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="form" method="post" action="<?php echo $this->url('processing', array('action' => 'editprocessing','id'=>$row['id'])); ?>" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="date" class="control-label">Date</label>
+                                    <div class="date input-group" id="date" data-date="<?php echo date('Y-m-d'); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="date" id="date" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="location" class="control-label">Location</label>
+                                    <select id="location" name="location" class="form-control" data-placeholder="Select">
+                                        <option value=""></option>
+                                        <?php foreach ($location as $locs): ?>
+                                        <option value="<?php echo $locs['id']; ?>" <?php echo $row['location'] == $locs['id'] ? 'selected' : ''; ?>>
+                                            <?php echo $locs['location']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div> -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="equipment" class="control-label">Equipment</label>
+                                    <input type="text" class="form-control" name="equipment" id="equipment" value="<?php echo $row['equipment']; ?>" placeholder="Enter equipment">
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="first_use_date" class="control-label">First Use Date</label>
+                                    <div class="date input-group" id="first_use_date" data-date="<?php echo date('Y-m-d'); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="first_use_date" id="first_use_date" type="text" placeholder="Date" value="<?php echo $row['first_use_date']; ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="total_number" class="control-label">Total Number</label>
+                                    <input type="text" class="form-control" name="total_number" id="total_number" value="<?php echo $row['total_number']; ?>" placeholder="Total Number">
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="cost" class="control-label">Cost (Nu)</label>
+                                    <input type="text" class="form-control" name="cost" id="cost" value="<?php echo $row['cost']; ?>" placeholder="Cost">
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="purchasesupport" class="control-label">Purchase/Support</label>
+                                    <input type="text" class="form-control" name="purchasesupport" id="purchasesupport" value="<?php echo $row['purchasesupport']; ?>" placeholder="Purchase/Support">
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label for="remarks" class="control-label">Remarks</label>
+                                    <textarea class="form-control" name="remarks" id="remarks" placeholder="Enter remarks"><?php echo $row['remarks']; ?></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-12"></div>
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Update</button>
+                                <button type="button" class="btn btn-warning" data-dismiss="modal"><i class="fa fa-times"></i> Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div><!-- widget-main -->
+            </div><!-- widget-body -->
+        </div><!-- widget-box -->
+    </div><!-- col-lg-12 -->
+</div><!-- row -->
+
+<script type="text/javascript">
+$(function() {
+    $('#first_use_date').datepicker();
+    $('#date').datepicker();
+
+    /*** Form Validation ***/
+    const fv = FormValidation.formValidation(document.getElementById('form'), {
+        fields: {
+            'date': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select a date'
+                    }
+                }
+            },
+            'location': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select a location'
+                    }
+                }
+            },
+            'equipment': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter the equipment name'
+                    }
+                }
+            },
+            'first_use_date': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select the first use date'
+                    }
+                }
+            },
+            'total_number': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter the total number'
+                    }
+                }
+            },
+            'cost': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter the cost'
+                    }
+                }
+            },
+            'purchase_support': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter the purchase/support information'
+                    }
+                }
+            },
+            'remarks': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please provide remarks'
+                    }
+                }
+            }
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+        }
+    }).on('core.element.validated', function(e) {
+        if (e.valid) {
+            $('div#' + e.field.replace('[]', '') + '_chosen').removeClass('is-invalid');
+            $('div#' + e.field.replace('[]', '') + '_chosen').addClass('is-valid');
+        } else {
+            $('div#' + e.field.replace('[]', '') + '_chosen').removeClass('is-valid');
+            $('div#' + e.field.replace('[]', '') + '_chosen').addClass('is-invalid');
+        }
+    });
+
+    $('form select').chosen().change(function() {
+        fv.revalidateField($(this).attr('name'));
+    });
+});
+</script>

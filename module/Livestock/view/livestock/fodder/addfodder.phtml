@@ -1,0 +1,232 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+?>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-asterisk"></i>&nbsp;&nbsp;New Fodder
+                </h5>
+            </div><!-- end of widget-header -->
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="#form" method="post"
+                        action="<?php echo $this->url('fodder',array('action' => 'addfodder')); ?>"
+                        enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="date" class="control-label">Date</label>
+                                    <div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>"
+                                        data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="date" id="date" type="text"
+                                            placeholder="Date" value="<?php echo date('Y-m-d');?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="location" class="control-label">Location</label>
+                                    <select id="location" name="location" class="form-control"
+                                        data-placeholder="Select">
+                                        <option value=""></option>
+                                        <?php foreach ($location as $locs): ?>
+                                        <option value="<?php echo $locs['id'];?>">
+                                            <?php echo $locs['location']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="fodder_tree" class="control-label">Fodder Tree</label>
+                                    <input type="text" class="form-control" name="fodder_tree" id="fodder_tree"
+                                        placeholder="fodder_tree" />
+                                </div>
+                            </div> -->
+
+
+                            <div class="col-lg-3">
+								<div class="form-group">
+									<label for="fodder_tree" class="control-label">Fodder Tree</label>
+									<select id="fodder_tree" name="fodder_tree" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+										<?php foreach ($foddertree as $foddertrees): ?>
+											<option value="<?php echo $foddertrees['id'];?>" >
+												<?php echo $foddertrees['fodder_tree']; ?>
+											</option>
+										<?php endforeach; ?>	
+									</select>  
+								</div> 
+							</div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="total_number" class="control-label">Total Number</label>
+                                    <input type="text" class="form-control" name="total_number" id="total_number"
+                                        placeholder="total_number" value="0" />
+                                </div>
+                            </div>
+                            <!-- <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="origin" class="control-label">Origin</label>
+                                    <input type="text" class="form-control" name="origin" id="origin"
+                                        placeholder="origin" />
+                                </div>
+                            </div> -->
+
+                             <div class="col-lg-3">
+								<div class="form-group">
+									<label for="origin" class="control-label">Origin</label>
+									<select id="origin" name="origin" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+										<?php foreach ($origin as $origins): ?>
+											<option value="<?php echo $origins['id'];?>" >
+												<?php echo $origins['fodder_origin']; ?>
+											</option>
+										<?php endforeach; ?>	
+									</select>  
+								</div> 
+							</div>
+
+                           <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="palatability" class="control-label">Palatability</label>
+                                    <select id="palatability" name="palatability" class="form-control" data-placeholder="Select">
+                                        <option value=""></option>
+                                        <?php foreach ($palatability as $palatability): ?>
+                                        <option value="<?php echo $palatability['id'];?>">
+                                            <?php echo $palatability['palatability']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="caution" class="control-label">Caution</label>
+                                    <input type="text" class="form-control" name="caution" id="caution"
+                                        placeholder="caution" />
+                                </div>
+                            </div>
+							<div class="col-lg-12">
+                                <label class="control-label" for="remarks">Remarks: </label>
+                                <textarea class="form-control" name="remarks" id="remarks"></textarea>
+                            </div>
+                        </div>
+                        <div class="space-12"></div>
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+                                <button type="button" class="btn btn-warning" onclick="javascript:history.back();"><i
+                                        class="fa fa-times"></i> Cancel </button>
+                            </div>
+                        </div>
+                    </form>
+                </div><!-- widget widget-main -->
+            </div> <!-- widget widget-body -->
+        </div> <!-- widget widget-box -->
+    </div><!-- col-lg-12 -->
+</div><!-- row -->
+
+<script type="text/javascript">
+
+$(function() {
+    $('#date').datepicker();
+    $('#milking_end').datepicker();
+
+    $('#types').on('change', function() {
+        //alert($(this).val());
+        $.post(
+            "<?php echo $this->url('planning', array('action' => 'getCrops')); ?>", {
+                type_id: $(this).val(),
+            },
+            function(data) {
+                console.log(data);
+                $("#crop").html(data.crops);
+                $("#crop").trigger('chosen:updated');
+            },
+            'json'
+        );
+    });
+    /*** Form Validation of PO ***/
+    const fv = FormValidation.formValidation(document.getElementById('#form'), {
+        fields: {
+            'date': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select date'
+                    }
+                }
+            },
+            'fodder_tree': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select fodder_tree'
+                    }
+                }
+            },
+            'total_number': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select total_number'
+                    }
+                }
+            },
+            'location': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select location'
+                    }
+                }
+            },
+            'origin': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please provide origin'
+                    }
+                }
+            },
+            'palatability': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please provide palatability'
+                    }
+                }
+            },
+            'caution': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please provide caution'
+                    },
+                },
+            },
+          
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+        },
+    }).on('core.element.validated', function(e) {
+        if (e.valid) {
+            $('div#' + e.field.replace('[]', '') + '_chosen').removeClass('is-invalid');
+            $('div#' + e.field.replace('[]', '') + '_chosen').addClass('is-valid');
+        } else {
+            $('div#' + e.field.replace('[]', '') + '_chosen').removeClass('is-valid');
+            $('div#' + e.field.replace('[]', '') + '_chosen').addClass('is-invalid');
+        }
+    });
+    //$('#po_date').on('changeDate',function(){
+    //	$('form').formValidation('revalidateField', $(this).attr('id'));
+    //});
+});
+</script>

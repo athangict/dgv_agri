@@ -1,0 +1,171 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/editmarketingAction
+ */
+$this->headTitle($this->title);
+foreach($marketing as $row);
+?>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-asterisk"></i>&nbsp;&nbsp;Edit Marketing
+                </h5>
+            </div><!-- end of widget-header -->
+
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="form" method="post" action="<?php echo $this->url('marketing', array('action' => 'editmarketing','id'=>$row['id'])); ?>" enctype="multipart/form-data">
+                        <div class="row">
+
+                          <!-- Date Field -->
+                             <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="date" class="control-label">Date</label>
+                                    <div class="date input-group" id="date" data-date="<?php echo date('Y-m-d'); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="date" id="date" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Location (uncomment if needed)
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="location" class="control-label">Location</label>
+                                    <select id="location" name="location" class="form-control">
+                                        <option value=""></option>
+                                        <?php foreach ($location as $locs): ?>
+                                            <option value="<?php echo $locs['id']; ?>" <?php echo $locs['id'] == $row['location'] ? 'selected' : ''; ?>>
+                                                <?php echo $locs['location']; ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+                            -->
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="items" class="control-label">Items</label>
+                                    <input type="text" class="form-control" name="items" id="items"
+                                           value="<?php echo $row['items']; ?>" placeholder="Items" />
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="quantity_produced" class="control-label">Quantity Produced</label>
+                                    <input type="text" class="form-control" name="quantity_produced" id="quantity_produced"
+                                           value="<?php echo $row['quantityproduced']; ?>" placeholder="Quantity Produced" />
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="quantity_sold" class="control-label">Quantity Sold</label>
+                                    <input type="text" class="form-control" name="quantity_sold" id="quantity_sold"
+                                           value="<?php echo $row['quantitysold']; ?>" placeholder="Quantity Sold" />
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="quantity_processed" class="control-label">Quantity Processed</label>
+                                    <input type="text" class="form-control" name="quantity_processed" id="quantity_processed"
+                                           value="<?php echo $row['quantityprocessed']; ?>" placeholder="Quantity Processed" />
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="processed_quantity_sold" class="control-label">Processed Quantity Sold</label>
+                                    <input type="text" class="form-control" name="processed_quantity_sold" id="processed_quantity_sold"
+                                           value="<?php echo $row['processedquantitysold']; ?>" placeholder="Processed Quantity Sold" />
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12">
+                                <label class="control-label" for="remarks">Remarks </label>
+                                <textarea class="form-control" name="remarks" id="remarks"><?php echo $row['remarks']; ?></textarea>
+                            </div>
+                        </div>
+
+                        <div class="space-12"></div>
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Update </button>
+                                <button type="button" class="btn btn-warning" data-dismiss="modal"><i class="fa fa-times"></i> Cancel </button>
+                            </div>
+                        </div>
+                    </form>
+                </div><!-- widget-main -->
+            </div><!-- widget-body -->
+        </div><!-- widget-box -->
+    </div><!-- col-lg-12 -->
+</div><!-- row -->
+
+<script type="text/javascript">
+$(function() {
+    $('#first_use_date').datepicker();
+    $('#date').datepicker();
+
+    // Form Validation Setup
+    const fv = FormValidation.formValidation(document.getElementById('form'), {
+        fields: {
+            'date': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select a date'
+                    }
+                }
+            },
+            'fodder_tree': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter fodder tree'
+                    }
+                }
+            },
+            'total_number': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter total number'
+                    }
+                }
+            },
+            'origin': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter origin'
+                    }
+                }
+            },
+            'palatability': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter palatability'
+                    }
+                }
+            },
+            'caution': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter caution'
+                    }
+                }
+            }
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+        }
+    });
+});
+</script>
+

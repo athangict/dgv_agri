@@ -1,0 +1,215 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/addreceiptAction
+ * 
+ */
+  $this->headTitle($this->title);
+?>
+<?php
+	foreach($planning as $planning):
+	extract($planning);
+	endforeach;
+?>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+			<div class="widget-header">
+				<h5 class="widget-title lighter smaller">
+					<i class="fa fa-edit"></i>&nbsp;&nbsp;Edit Planning
+                </h5>
+			</div>
+			<div class="widget-body">
+				<div class="widget-main">
+					<form  id="#form" method="post" action="<?php echo $this->url('planning', array('action' => 'editplan','id' => $planning['id'] ?? '')); ?>"  enctype="multipart/form-data" >    
+						<div class="row">	
+						<div class="col-lg-3">    
+								<div class="form-group">
+									<label for="date" class="control-label">Date</label>
+									<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="date" id="date" type="text" placeholder= "Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="location" class="control-label">Location</label>
+									<select class="form-control" name="location" id="location" data-placeholder="Select" required >
+										<option value=""></option>
+										<?php foreach ($locationObj as $locs): ?>
+									<option value="<?php echo $locs['id'];?>" <?php echo ($planning['location']==$locs['id'])?'selected':'';?>>
+										<?php echo $locs['location']; ?>
+									</option>
+								<?php endforeach; ?>							
+									</select> 
+								</div>
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="types" class="control-label">Types</label>
+									<select id="types" name="types" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($itemGroup as $ig): ?>
+
+											<option value="<?php echo $ig['id'];?>"<?php echo ($ig['id']==$types)?'selected':'';?>>
+											<?php echo $ig['item_group'];?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="crop" class="control-label">Crop</label>
+									<select id="crop" name="crop" class="form-control" data-placeholder="Select" >
+										<option value="0"></option>
+									</select>  
+								</div> 
+							</div>
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="landpreparation" class="control-label">Land Preparation</label>
+									<select id="landpreparation" name="landpreparation" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($landobj as $landpreparation): ?>
+									<option value="<?php echo $landpreparation['id'];?>" <?php echo ($planning['landpreparation']==$landpreparation['id'])?'selected':'';?>>
+										<?php echo $landpreparation['method']; ?>
+									</option>
+								<?php endforeach; ?>							
+									</select> 
+								</div>
+							</div>	
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="area" class="control-label">Area (Ac)</label>
+									<input type="text" class="form-control" name="area" id="area" placeholder="Area" value="<?php echo $planning['area']; ?>" >
+
+								</div>
+							</div> 
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="uom" class="control-label">UOM</label>
+									<select id="types" name="tentypesder" class="form-control" data-placeholder="Select" required>
+										<option value=""></option>	
+										<option value="1">Kg</option>									 
+										<option value="2">No</option>	
+									</select> 
+								</div>
+							</div> 
+							<div class="col-lg-3">
+								<div class="form-group">
+									<label for="rate" class="control-label">Seed Rate</label>
+									<input type="text" class="form-control" name="rate" id="rate" placeholder="Seed Rate" value="<?php echo $planning['rate']; ?>"/> 
+								</div>
+							</div>
+							<div class="col-lg-3">
+							<div class="form-group">
+									<label for="planting" class="control-label">Activity Date</label>
+									<div class="date input-group" id="planting" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control span2" name="planting" id="planting" type="text" placeholder= "Date" value="<?php echo date('Y-m-d');?>" >
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+									</div>
+								</div>
+							</div> 
+							<div class="col-lg-3"> 
+								<div class="form-group">
+									<label for="activity" class="control-label">Activity</label>
+									<select id="activity" name="activity" class="form-control" data-placeholder="Select" >
+										<option value=""></option>	
+										<?php foreach ($activityObj as $act): ?>
+									<option value="<?php echo $act['id'];?>" <?php echo ($planning['activity']==$act['id'])?'selected':'';?>>
+										<?php echo $act['activity']; ?>
+									</option>
+								<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>			
+						</div>
+						<div class="row">
+							<div class="col-lg-12">
+								<label class="control-label" for="note">Note: </label>
+							<input class="form-control" type="text" name="note" id="note" value="<?php echo $planning['remarks'];?>" placeholder="remarks" />
+							</div>
+						</div>
+						<div class="space-12"></div>
+						<div class="row"> 	
+							<div class="col-lg-9"> 
+								<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+								<button type="button" class="btn btn-warning" onclick="window.location.href='<?php echo $this->url('receipt');?>'" ><i class="fa fa-times"></i> Cancel </button> 					
+							</div>
+						</div>
+					</form>  
+				</div> <!-- end of widget-main -->  
+	        </div> <!-- end of widget-body -->
+        </div> <!-- end of widget widget-default -->
+    </div> <!-- end of col-lg-12 -->
+</div> <!-- end of row -->
+<script type="text/javascript">
+$(document).ready(function (){
+	$('#prn_date').datepicker();
+	$('#po_no').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('receipt', array('action' => 'getsupplier')); ?>",
+			{
+				po_no: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#supplier").html(data.supplier);	
+				$("#supplier").trigger('chosen:updated');
+			},
+			'json'
+		);	
+	});
+	/******** formValidation *************/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+	    fields: {
+			'prn_date': {
+				validators: {
+					notEmpty: {
+						message: 'Please select voucher date'
+					}
+				}
+			},
+		
+			'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location'
+					}
+				}
+			},
+			'supplier': {
+				validators: {
+					notEmpty: {
+						message: 'Please select supplier'
+					}
+				}
+			},
+			'po_no':{
+				validators: {
+					notEmpty:{
+						message: 'Please select PO No.'
+					},
+				}
+			},      
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+});
+</script>

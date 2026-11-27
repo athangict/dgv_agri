@@ -1,0 +1,212 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+?>
+<form id="#form" method="post" action="<?php echo $this->url('profile', array('action' => 'addprofile')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> <?php echo $this->title; ?></h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">
+			<div class="panel-body">  
+				<div class="row">
+					<div class="col-lg-12">
+						<div  class="form-group col-lg-4">
+							<label for="name" class="control-label">Farm Name</label>
+							<input class="form-control" type="text" name="name" id="name" placeholder="Farm Name " />
+						</div>
+						<div  class="form-group col-lg-4">
+							<label for="farm_id" class="control-label">Farm Id</label>
+							<input class="form-control" type="text" name="farm_id" id="farm_id" placeholder="Farm Id" />
+						</div>
+						<div class="form-group col-lg-4">
+                                <label for="location" class="control-label">Location </label>
+                                <select class="form-control" name="location" id="location" data-placeholder="Select"
+                                    required>
+                                    <option value=""></option>
+                                    <?php foreach($this->locationObj->get(array('id'=>$admin_location)) as $location):?>
+                                    <option value="<?php echo $location['id'];?>"
+                                        <?php echo ($source_locs == $location['id'])?'selected':'';?>>
+                                        <?php echo $location['location'];?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+						<div class="form-group col-lg-4">
+								<label for="dzongkhag" class="control-label">Dzonkhag</label>
+								<select class="form-control" id="dzongkhag" name="dzongkhag" data-placeholder="Select" required >
+									<option value=""></option>
+									<?php 
+									foreach ($dzongkhags as $dzongkhag):
+									?>
+										<option value="<?php echo $dzongkhag['id'];?>">
+											<?php echo $dzongkhag['district'];?>
+										</option>
+									<?php
+									endforeach;
+									?>
+								</select>
+							</div>        
+							<div class="form-group col-lg-4">
+								<label for="gewog" class="control-label">Gewog</label>
+								<select class="form-control chosen-widget" id="gewog" name="gewog" data-placeholder="Select" required >
+									<option value=""></option>
+								</select>
+							</div>
+							<div class="form-group col-lg-4">
+								<label for="village" class="control-label">Village</label>
+								<select class="form-control chosen-widget" id="village" name="village" data-placeholder="Select"  required >
+									<option value=""></option>
+								</select>
+							</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-12">
+						<h4>Farm Profile Details</h4>
+						<div>
+						<table id="profile_field" class="table small-padding">
+							<tbody>
+								<tr>
+									<td class="col-lg-1 input-cell">	
+										<div class="form-group">
+											<label for="infra" class="control-label">Infrastructure</label>
+											<input type="text" class="form-control tr_infra" name="infra[]" id="infra" placeholder="Infra"/> 
+										</div>
+									</td>
+									<td class="col-lg-1 input-cell">	
+										<div class="form-group">
+											<label for="geo_code" class="control-label">Geo Code</label>
+											<input type="text" class="form-control tr_geo_code" name="geo_code[]" id="geo_code" placeholder="Enter Geo Code"/> 
+										</div>
+									</td>
+									<td class="col-lg-1 input-cell">	
+										<div class="form-group">
+											<label class="control-label" for="remarks">Remarks: </label>
+											<textarea class="form-control tr_remarks" name="remarks" id="remarks" row=1></textarea>
+										</div>
+									</td>
+								</tr>
+							</table>
+							<div class="row"> 
+									<div class="col-lg-10"></div>
+									<button class="btn btn-xs btn-success" type="button"  onclick="profile_field();"> <span class="fa fa-plus-square" aria-hidden="true"> Add Row</span> </button>
+								</div>
+									<div class="clear"></div>
+								</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+		<button type="submit" class="btn btn-success"><i class="ace-icon fa fa-check"></i>Save</button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal"><i class="ace-icon fa fa-times"></i>Cancel</button> 
+    </div>
+</form>
+<script type="text/javascript">	 	
+
+$('select#dzongkhag').on('change',function(){
+			$.post(
+				"<?php echo $this->url('profile', array('action' => 'getgewog'));?>",
+				{
+					dzoId: $(this).val(),
+				},
+				function(data){
+					$('select#gewog').html(data.gewog);
+					$('select#gewog').trigger('chosen:updated');
+				},
+				'json'
+			);
+		});
+		$('select#gewog').on('change',function(){
+			$.post(
+				"<?php echo $this->url('profile', array('action' => 'getvillage'));?>",
+				{
+					gewogId: $(this).val(),
+				},
+				function(data){
+					$('select#village').html(data.village);
+					$('select#village').trigger('chosen:updated');
+				},
+				'json'
+			);
+		});
+var room = 1;
+	function profile_field() {
+    room++;
+    var objTo = document.getElementById('profile_field');
+    var divtest = document.createElement('tr');
+    divtest.setAttribute('class', 'form-group removeclass' + room);
+    
+    divtest.innerHTML = 
+    '<tr><td class="col-lg-1 "><div class="form-group"><input type="text" class="form-control tr_infra" name="infra[]" id="infra" placeholder="Infra"/></div></td><td class="col-lg-1 input-cell"><div class="form-group"><input type="text" class="form-control tr_geo_code" name="geo_code[]" id="geo_code" placeholder="Enter Geo Code"/></div></td><td class="col-lg-1 input-cell"><div class="form-group"><textarea class="form-control tr_remarks" name="remarks[]" id="remarks" row=1></textarea></div></td><td class="col-lg-1 input-cell"><div class="input-group-btn"><button class="btn btn-sm btn-danger" type="button" onclick="remove_profile_field(' + room + ');"><span class="glyphicon-minus" aria-hidden="true"></span></button></div></td></tr>';
+	objTo.appendChild(divtest);
+		
+		
+	}
+	function remove_profile_field(rid) {
+	$('.removeclass' + rid).remove();
+	
+	}
+$(function() {
+	//$('#tender_date').datepicker();
+	//$('#quotation_date').datepicker();
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'name': {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Farm Name'
+					}
+				}
+			},
+			'activity': {
+				validators: {
+					notEmpty: {
+						message: 'Please select activity'
+					}
+				}
+			},
+			'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location'
+					}
+				}
+			}, 
+			'quantity[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide quantity'
+					}
+				}
+			},
+		
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	$('form select').chosen().change(function () {
+		fv.revalidateField($(this).attr('name'));
+	});
+});  
+
+
+</script>

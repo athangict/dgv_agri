@@ -1,0 +1,243 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+  foreach($productdtls as $pd);
+?>
+<form id="#form" method="post" action="<?php echo $this->url('production', array('action' => 'editproductdtls','id'=>$pd['id'])); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> <?php echo $this->title; ?></h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">
+			<div class="panel-body">  
+				<div class="row">
+					<div class="col-lg-12">
+                        <div class="col-lg-4">
+                            <div  class="form-group"> 
+                            <input type="hidden" name="product_id" id="product_id" value="<?php echo $pd['product'];?>">
+                            <label for="pd_date" class="control-label">Date</label>
+                                <div class="date input-group" id="pd_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                    <input class="form-control span2" name="pd_date" id="pd_date" type="text" placeholder= "Date" value="<?php echo $pd['pd_date'];?>" >
+                                    <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="manure" class="control-label">Manure</label>
+                                <select id="manure" name="manure" class="form-control" data-placeholder="Select" >
+                                    <option value="0">No</option>	
+                                    <?php foreach ($item as $items): ?>
+                                        <option value="<?php echo $items['id'];?>" <?php echo ($pd['manure']==$items['id'])?'selected':'';?>>
+                                            <?php echo $items['name']; ?>
+                                        </option>
+                                    <?php endforeach; ?>								
+                                </select> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="manure_uom" class="control-label">Manure UOM</label>
+									<select class="form-control tr_manure_uom" name="manure_uom" id="manure_uom" data-placeholder="Select">
+										<option value="0"></option>
+										<?php foreach($uom as $manure_uom):?>
+										<option value="<?php echo $manure_uom['id'];?>"<?php echo ($pd['manure_uom']==$manure_uom['id'])?'selected':'';?>>
+										<?php echo $manure_uom['code'];?>
+										</option>
+										<?php endforeach;?>
+									</select> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div  class="form-group">
+                                <label for="manure_amt" class="control-label">Manure Amt</label>
+                                <input class="form-control" type="text" name="manure_amt" id="manure_amt" value="<?php echo $pd['manure_amt'];?>" placeholder="Manure Amt" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="fertilizer" class="control-label">Fertilizer</label>
+                                <select id="fertilizer" name="fertilizer" class="form-control" data-placeholder="Select" >
+                                    <option value="0">No</option>	
+                                    <?php foreach ($item as $items): ?>
+                                        <option value="<?php echo $items['id'];?>" <?php echo ($pd['fertilizer']==$items['id'])?'selected':'';?>>
+                                            <?php echo $items['name']; ?>
+                                        </option>
+                                    <?php endforeach; ?>								
+                                </select> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="fertilizer_uom" class="control-label">Fertilizer UOM</label>
+									<select class="form-control tr_fertilizer_uom" name="fertilizer_uom" id="fertilizer_uom" data-placeholder="Select">
+										<option value="0">Select</option>
+										<?php foreach($uom as $fertilizer_uom):?>
+										<option value="<?php echo $fertilizer_uom['id']; ?>"<?php echo ($pd['fertilizer_uom']==$fertilizer_uom['id']) ?'selected':'';?>>
+										<?php echo $fertilizer_uom['code'];?>
+										</option>
+										<?php endforeach;?>
+									</select> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="fertilizer_amt" class="control-label">Fertilizer Amt</label>
+                                <input type="text" class="form-control" name="fertilizer_amt" id="fertilizer_amt" value="<?php echo $pd['fertilizer_amt'];?>"placeholder="fertilizer amt"/> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="mulching" class="control-label">Mulching</label>
+                                <input type="text" class="form-control" name="mulching" id="mulching" value="<?php echo $pd['mulching'];?>"placeholder="Enter Mulching"/> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="mulching_qty" class="control-label">Mulching Qty</label>
+                                <input type="text" class="form-control" name="mulching_qty" id="mulching_qty" value="<?php echo $pd['mulching_qty'];?>" placeholder="mulching_qty" >
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="weeding" class="control-label">Weeding/Hoeing</label>
+                                <!-- <input type="text" class="form-control" name="weeding" id="weeding" value="<?php echo $pd['weeding'];?>" placeholder="Enter Weeding"/>  -->
+                                 <select id="weeding" name="weeding" class="form-control" data-placeholder="Select" >
+                                    <option value="0" <?php echo ($pd['weeding']==0)?'selected':'';?>>No</option>
+                                    <option value="1"  <?php echo ($pd['weeding']==1)?'selected':'';?>>Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="irrigation" class="control-label">Irrigation</label>
+                                <input type="text" class="form-control" name="irrigation" id="irrigation" value="<?php echo $pd['irrigation'];?>"placeholder="Enter Irrigation"/> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="pest" class="control-label">Pest Management</label>
+                                <input type="text" class="form-control" name="pest" id="pest" value="<?php echo $pd['pest'];?>" placeholder="Enter pest"/> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="harvest" class="control-label">Harvest</label>
+                                <select id="harvest" name="harvest" class="form-control" data-placeholder="Select" >
+                                    <option value="0" <?php echo ($pd['harvest']==0)?'selected':'';?>>No</option>
+                                    <option value="1"  <?php echo ($pd['harvest']==1)?'selected':'';?>>Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label class="control-label" for="remarks">Remarks: </label>
+                                <textarea class="form-control" name="remarks" id="remarks"></textarea>
+                            </div>
+                        </div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+		<button type="submit" class="btn btn-success"><i class="ace-icon fa fa-check"></i>Save</button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal"><i class="ace-icon fa fa-times"></i>Cancel</button> 
+    </div>
+</form>
+<script type="text/javascript">	 
+$(function() {
+	$('#pd_date').datepicker();
+	//$('#quotation_date').datepicker();
+
+     $('#manure').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('production', array('action' => 'getuom')); ?>",
+			{
+				manure_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#manure_uom").html(data.manure_uom);	
+				$("#manure_uom").trigger('chosen:updated');
+			},
+			'json'
+		);	
+	});
+
+    $('#fertilizer').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('production', array('action' => 'getuoms')); ?>",
+			{
+				fertilizer_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#fertilizer_uom").html(data.fertilizer_uom);	
+				$("#fertilizer_uom").trigger('chosen:updated');
+			},
+			'json'
+		);	
+	});
+
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'name': {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Farm Name'
+					}
+				}
+			},
+			'activity': {
+				validators: {
+					notEmpty: {
+						message: 'Please select activity'
+					}
+				}
+			},
+			'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location'
+					}
+				}
+			}, 
+			'quantity[]': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide quantity'
+					}
+				}
+			},
+		
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	$('form select').chosen().change(function () {
+		fv.revalidateField($(this).attr('name'));
+	});
+	//$('#po_date').on('changeDate',function(){
+	//	$('form').formValidation('revalidateField', $(this).attr('id'));
+	//});
+});      
+</script>

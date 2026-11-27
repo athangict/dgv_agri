@@ -1,0 +1,141 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/indexAction
+ * 
+ */
+?>
+
+<div class="card">
+	<div class="card-header">
+		<div class="row">
+			<form method="post" action="<?php echo $this->url('breed'); ?>" enctype="multipart/form-data">
+						<div class="form-group col-lg-3">
+							<label class="control-label" for="location">Location</label>
+							<select class="form-control" id="location" name="location" data-placeholder="Select"
+								onchange='this.form.submit()'>
+								<option value="-1"
+									<?php echo (isset($data['location']) && $data['location'] == "-1") ? 'selected' : ''; ?>>All
+								</option>
+								<?php foreach ($location as $loc): ?>
+								<option value="<?php echo $loc['id']; ?>"
+									<?php echo (isset($data['location']) && $data['location'] == $loc['id']) ? 'selected' : ''; ?>>
+									<?php echo $loc['location']; ?>
+								</option>
+								<?php endforeach; ?>
+							</select>
+						</div>
+			</form>
+			
+			<!-- Add Button -->
+			<div class="col-lg-12 text-end">
+				<a class="btn btn-sm btn-primary rounded-pill shadow" href="<?php echo $this->url('breed', array('action'=>'addbreed')); ?>">
+					<i class="fa fa-plus"></i> Add
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- Table Section -->
+	<div>
+		<table class="table table-striped table-bordered table-hover" id="dataTables">
+			<thead>
+				<tr>
+					<th>#</th>
+					<th>Date</th>
+					<th>Location</th>
+					<th>Cattle No</th>
+					<th>Breed</th>
+					<th>Source</th>
+					<th>Cost (Nu).</th>
+					<!-- <th>Calving No.</th>
+					<th>Calving Date</th>
+					<th>Calf Sex</th>
+					<th>Milking Start</th>
+					<th>Milking End</th>
+					<th>Milk Yield</th> -->
+					<th>Remarks</th>
+					<th class="no-sort no-printpdf text-center" style="text-align: center;">Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php $sl = count($breed); ?>
+				<?php foreach ($breed as $row): ?>
+					<tr>
+						<td><?php echo $sl--; ?></td>
+						<td>
+							<b><?php echo $row['date'];?></b> 
+						</td>
+						<td><?php echo $this->locationObj->getColumn($row['location'],'location');?></td>
+						<td><?php echo $row['cattle_no']; ?></td>
+						<td><?php echo $this->breedObj->getColumn($row['breed'],'brand');?></td>
+						<td><?php echo $this->sourceObj->getColumn($row['source'],'source');?></td>
+						<td><?php echo $row['cost']; ?></td>
+						<!-- <td><?php echo $row['calving_no']; ?></td>
+						<td><?php echo $row['calving_date']; ?></td>
+						<td><?php echo $row['calf_sex']; ?></td>
+						<td><?php echo $row['milking_start']; ?></td>
+						<td><?php echo $row['milking_end']; ?></td>
+						<td><?php echo $row['milk_yield']; ?></td> -->
+						<td><?php echo $row['remarks'];?></td>
+
+						
+						 <td class="action text-center">
+							<div class="btn-group">
+								<a class="btn btn-xs btn-primary" href="<?php echo $this->url('breed', array('action' => 'editbreed', 'id' => $row['id'])); ?>">
+									<i class="ace-icon fa fa-edit bigger-120"></i>
+								</a>
+								<a class="btn btn-xs btn-primary" href="<?php echo $this->url('breed', array('action' => 'calving', 'id' => $row['id'])); ?>">
+									<i class="ace-icon fa fa-eye bigger-120"></i>
+								</a>
+							</div>
+						</td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content"></div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<!-- DataTable & Styling -->
+<script type="text/javascript">
+$(document).ready(function() {
+	$('#dataTables').DataTable({
+		"paging": true,
+	});
+
+	// Add Hover Effect to Buttons
+	$('.btn').hover(function() {
+		$(this).css('transform', 'scale(1.05)');
+	}, function() {
+		$(this).css('transform', 'scale(1)');
+	});
+});
+</script>
+
+<!-- Custom Button Styling -->
+<style>
+.btn-sm {
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+.btn {
+    transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.text-end {
+    text-align: right;
+}
+</style>

@@ -1,0 +1,245 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+?>
+<form id="#form" method="post" action="<?php echo $this->url('productq', array('action' => 'addproductq')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> Add Product Quality</h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">
+			<div class="panel-body">  
+				<div class="row">
+				<div class="col-lg-6">
+						<div class="form-group">
+							<label for="date" class="control-label">Date</label>
+							<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+								<input class="form-control span2" name="date" id="date" type="text" placeholder=" Date" value="<?php echo date('Y-m-d');?>" >
+								<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6"> 
+								<div class="form-group">
+									<label for="location" class="control-label">Location</label>
+									<select id="location" name="location" class="form-control" data-placeholder="Select" readonly>
+										<option value=""></option>	
+										<?php foreach ($location as $locs): ?>
+											<option value="<?php echo $locs['id'];?>" <?php echo ($source_locs==$locs['id'])?'selected':'';?> >
+												<?php echo $locs['location']; ?>
+											</option>
+										<?php endforeach; ?>								
+									</select> 
+								</div>
+							</div>
+					<div class="col-lg-6"> 
+						<div class="form-group">
+							<label for="product" class="control-label">Crop Production No.</label>
+							<select id="product" name="product" class="form-control" data-placeholder="Select" >
+								<option value=""></option>	
+								<?php foreach ($pproduct as $pro): ?>
+									<option value="<?php echo $pro['id'];?>" >
+										<?php echo $pro['pproduct_no']; ?>
+									</option>
+								<?php endforeach; ?>								
+							</select> 
+						</div>
+					</div>
+					<div class="col-lg-6">
+						<div class="form-group">
+							<label for="crop" class="control-label">Crop</label>
+							<select id="crop" name="crop" class="form-control" data-placeholder="Select" >
+								<option value=""></option>
+							</select>  
+						</div> 
+					</div>
+					<div class="col-lg-6">    
+						<div class="form-group">
+						<label for="field_quality" class="control-label">Field Quality</label>
+						<div class="radio">
+						<label>  
+							<input class="ace" type="radio" name="field_quality" id="field_quality"  value="4" checked/>
+							<span class="lbl"> Very High </span>
+						</label> 
+						<label>  
+							<input class="ace" type="radio" name="field_quality" id="field_quality" value="3"/>
+							<span class="lbl"> High </span>
+						</label> 
+						<label> 
+							<input class="ace" type="radio" name="field_quality" id="field_quality" value="2" /> 
+							<span class="lbl"> Medium </span>
+						</label>
+						<label> 
+							<input class="ace" type="radio" name="field_quality" id="field_quality" value="1" /> 
+							<span class="lbl"> Low </span>
+						</label>
+						<label> 
+							<input class="ace" type="radio" name="field_quality" id="field_quality" value="0" /> 
+							<span class="lbl"> Very Low </span>
+						</label>
+						</div>
+						</div>
+					</div>
+					<div class="col-lg-6">    
+						<div class="form-group">
+							<label for="harvested_quality" class="control-label">Harvested Quality</label>
+							<div class="radio">
+								<label>  
+									<input class="ace" type="radio" name="harvested_quality" id="harvested_quality"  value="4" checked/>
+									<span class="lbl"> Very High </span>
+								</label> 
+								<label>  
+									<input class="ace" type="radio" name="harvested_quality" id="harvested_quality" value="3"/>
+									<span class="lbl"> High </span>
+								</label> 
+								<label> 
+									<input class="ace" type="radio" name="harvested_quality" id="harvested_quality" value="2" /> 
+									<span class="lbl"> Medium </span>
+								</label>
+								<label> 
+									<input class="ace" type="radio" name="harvested_quality" id="harvested_quality" value="1" /> 
+									<span class="lbl"> Low </span>
+								</label>
+								<label> 
+									<input class="ace" type="radio" name="harvested_quality" id="harvested_quality" value="0" /> 
+									<span class="lbl"> Very Low </span>
+								</label>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6">    
+						<div class="form-group">
+							<label for="size" class="control-label">Size</label>
+							<div class="radio">
+								<label>  
+									<input class="ace" type="radio" name="size" id="size"  value="4" checked/>
+									<span class="lbl"> Very Big </span>
+								</label> 
+								<label>  
+									<input class="ace" type="radio" name="size" id="size" value="3"/>
+									<span class="lbl"> Big </span>
+								</label> 
+								<label> 
+									<input class="ace" type="radio" name="size" id="size" value="2" /> 
+									<span class="lbl"> Medium </span>
+								</label>
+								<label> 
+									<input class="ace" type="radio" name="size" id="size" value="1" /> 
+									<span class="lbl"> Small </span>
+								</label>
+								<label> 
+									<input class="ace" type="radio" name="size" id="size" value="0" /> 
+									<span class="lbl"> Very Small </span>
+								</label>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6">    
+						<div class="form-group">
+						<label for="color" class="control-label">Colour</label>
+							<div class="radio">
+								<label> 
+									<input class="ace" type="radio" name="color" id="color" value="1" checked/> 
+									<span class="lbl"> Good Colour </span>
+								</label>
+								<label> 
+									<input class="ace" type="radio" name="color" id="color" value="0" /> 
+									<span class="lbl"> Bad Colur </span>
+								</label>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6">
+						<div class="form-group">
+							<label for="quantity" class="control-label">Quantity (MT)</label>
+							<input type="text" class="form-control" name="quantity" id="quantity" value="0.00" placeholder="Quantity"/> 
+						</div>
+					</div> 
+					<div class="col-lg-12">
+						<label class="control-label" for="remarks">Remarks: </label>
+						<textarea class="form-control" name="remarks" id="remarks"></textarea>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+		<button type="submit" class="btn btn-success"><i class="ace-icon fa fa-check"></i>Save</button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal"><i class="ace-icon fa fa-times"></i>Cancel</button> 
+    </div>
+</form>
+<script type="text/javascript">	 
+$(function() {
+	$('#date').datepicker();
+	//$('#quotation_date').datepicker();
+	$('#product').on('change', function(){
+		//alert($(this).val());
+		$.post(
+			"<?php echo $this->url('productq', array('action' => 'getcrop')); ?>",
+			{
+				product_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#crop").html(data.crops);	
+				$("#crop").trigger('chosen:updated');	
+			},
+			'json'
+		);	
+	});
+	/*** Form Validation of PO ***/
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			'date': {
+				validators: {
+					notEmpty: {
+						message: 'Please select PO date'
+					}
+				}
+			},
+			'crop': {
+				validators: {
+					notEmpty: {
+						message: 'Please select crop'
+					}
+				}
+			},
+			'product': {
+				validators: {
+					notEmpty: {
+						message: 'Please select Product No'
+					}
+				}
+			},
+			'quantity': {
+				validators: {
+					notEmpty: {
+						message: 'Please provide quantity'
+					}
+				}
+			},
+		
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	$('form select').chosen().change(function () {
+		fv.revalidateField($(this).attr('name'));
+	});
+});      
+</script>

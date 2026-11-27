@@ -1,0 +1,172 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/editfodderAction
+ */
+$this->headTitle($this->title);
+foreach ($fodder as $row);
+?>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+                <h5 class="widget-title lighter smaller">
+                    <i class="fa fa-asterisk"></i>&nbsp;&nbsp;Edit Fodder
+                </h5>
+            </div><!-- end of widget-header -->
+            <div class="widget-body">
+                <div class="widget-main">
+                    <form id="form" method="post"
+                        action="<?php echo $this->url('fodder', array('action' => 'editfodder', 'id' => $row['id'])); ?>"
+                        enctype="multipart/form-data">
+                        <div class="row">
+                            <!-- Date Field -->
+                             <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="date" class="control-label">Date</label>
+                                    <div class="date input-group" id="date" data-date="<?php echo date('Y-m-d',($row['date'])); ?>" data-date-format="yyyy-mm-dd">
+                                        <input class="form-control span2" name="date" id="date" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>">
+                                        <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fodder Tree Field -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="fodder_tree" class="control-label">Fodder Tree</label>
+                                    <input type="text" class="form-control" name="fodder_tree" id="fodder_tree"
+                                        value="<?php echo $row['fodder_tree']; ?>" placeholder="Enter fodder tree" />
+                                </div>
+                            </div>
+
+                            <!-- Total Number Field -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="total_number" class="control-label">Total Number</label>
+                                    <input type="text" class="form-control" name="total_number" id="total_number"
+                                        value="<?php echo $row['total_number']; ?>" placeholder="Enter total number" />
+                                </div>
+                            </div>
+
+                            <!-- Origin Field -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="origin" class="control-label">Origin</label>
+                                    <input type="text" class="form-control" name="origin" id="origin"
+                                        value="<?php echo $row['origin']; ?>" placeholder="Enter origin" />
+                                </div>
+                            </div>
+
+                            <!-- Palatability Field -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="palatability" class="control-label">Palatability</label>
+                                    <input type="text" class="form-control" name="palatability" id="palatability"
+                                        value="<?php echo $row['palatability']; ?>" placeholder="Enter palatability" />
+                                </div>
+                            </div>
+
+                            <!-- Caution Field -->
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label for="caution" class="control-label">Caution</label>
+                                    <input type="text" class="form-control" name="caution" id="caution"
+                                        value="<?php echo $row['caution']; ?>" placeholder="Enter caution" />
+                                </div>
+                            </div>
+
+                            <!-- Remarks Field -->
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label for="remarks" class="control-label">Remarks</label>
+                                    <textarea class="form-control" name="remarks" id="remarks"><?php echo $row['remarks']; ?></textarea>
+                                </div>
+                            </div>
+
+                        </div><!-- end of row -->
+
+                        <div class="space-12"></div>
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Update</button>
+                                <button type="button" class="btn btn-warning" onclick="javascript:history.back();"><i class="fa fa-times"></i> Cancel</button>
+                            </div>
+                        </div><!-- end of row -->
+                    </form>
+                </div><!-- widget widget-main -->
+            </div> <!-- widget widget-body -->
+        </div> <!-- widget widget-box -->
+    </div><!-- col-lg-12 -->
+</div><!-- row -->
+
+
+<script type="text/javascript">
+   $(function() {
+    $('#first_use_date').datepicker();
+    $('#date').datepicker();
+
+
+    // Form Validation Setup
+    const fv = FormValidation.formValidation(document.getElementById('form'), {
+        fields: {
+            'date': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select a date'
+                    }
+                }
+            },
+            'fodder_tree': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter fodder tree'
+                    }
+                }
+            },
+            'total_number': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter total number'
+                    }
+                }
+            },
+            'origin': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter origin'
+                    }
+                }
+            },
+            'palatability': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter palatability'
+                    }
+                }
+            },
+            'caution': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please enter caution'
+                    }
+                }
+            }
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+        }
+    }).on('core.element.validated', function(e) {
+        if (e.valid) {
+            $('div#' + e.field.replace('[]', '') + '_chosen').removeClass('is-invalid');
+            $('div#' + e.field.replace('[]', '') + '_chosen').addClass('is-valid');
+        } else {
+            $('div#' + e.field.replace('[]', '') + '_chosen').removeClass('is-valid');
+            $('div#' + e.field.replace('[]', '') + '_chosen').addClass('is-invalid');
+        }
+    });
+
+});
+</script>

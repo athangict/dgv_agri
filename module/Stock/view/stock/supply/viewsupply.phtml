@@ -1,0 +1,205 @@
+<?php
+/**
+ * 
+ * View -- of Purchase/PurchaseController/viewporder
+ * 
+ */
+?>
+<?php 
+	foreach($this->supply as $row ):
+		extract($row);
+	    $po_status = $status; 
+	endforeach;
+	foreach($company as $com);
+ $spd=$this->supplydObj->get(array('supply' => $id));foreach($spd as $rep);
+ if(!empty($spd) && $rep['item_class']==2){
+	$size=9;
+ }
+ else{
+	$size=7;
+ }
+?>
+<style>
+	.mytable tr th,.mytable tr td {
+		padding:5px;
+	}
+</style>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="widget widget-box">
+				<div class="widget-header">
+					<h5 class="widget-title lighter smaller">
+						# Invoce Details:<strong>&nbsp;&nbsp;<?php echo $supply_no; ?></strong>&nbsp;
+						<?php $this->status($status);?>
+					</h5>
+					<input type="hidden" name="porder" id="porder" value="<?php echo $po_id;?>" />
+					<div class="widget-toolbar hidden-xs">
+						<?php if($status == 2):?> <!--if po qty and received qty not equal-->
+							<button type="submit" class="btn btn-white btn-success btn-bold btn-xs"><i class="fa fa-step-forward"></i> Supply Details </button>
+						<?php endif;?>
+					</div>
+					<div class="widget-toolbar hidden-xs">
+						<div class="btn-list">
+								<?php //if($edit_option){ echo $this->button(2,$row['id']); }?>
+								<span data-bs-toggle='tooltip' data-bs-placement='top' title='PDF Print'>
+									<a class='btn btn-danger btn-xs' id="print">
+									<i class="ace-icon fa fa-file-pdf-o bigger-120"></i></a></span>
+							</div>
+					</div>
+				</div>
+            <div class="widget-body" id="print-content">
+				<div class="widget-main padding-12">
+					<div id="report-print">
+						<!-- <div class="row">
+							
+								
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Invoice No : <b class="red"><?php echo "DGV/DI/12/".$supply_no; ?></b>
+									</li>
+									 <li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Supplier : <b class="red"><?php echo $this->partyObj->getColumn($agency,'name'); ?> </b>
+									</li> 
+								 <li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										Supplier's Ref/Order No : <b class="red"><?php echo $order_no; ?></b>
+									</li>
+									
+								</ul>
+							 </div>
+							<div class="col-lg-4" id="convert-tb2">
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+									
+									</li>
+									  <li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Destination : <b class="red"><?php echo $this->locationObj->getColumn( $location, 'location'); ?> </b>
+									</li>
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>
+										 Amount : <b class="purple"><?php echo $amount; ?></b>
+									</li> 
+								
+						</div>  -->
+						 <!-- <div class="row">
+							<div class="col-lg-12">
+							Invoice No : <b class="red"><?php echo "DGV/DI/12/".$supply_no; ?></b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								Date : <b class="red"><?php echo $this->dateformat($supply_date); ?></b>
+								<ul class="list-unstyled spaced">
+									<li>
+										<i class="ace-icon fa fa-caret-right blue"></i>Note: <b class="red"><?php echo $note;?> </b>
+									</li>
+								</ul>
+							</div>
+						</div>  -->
+						<div class="col-lg-12">
+							<div class="clearfix">
+								<div class="btn-group pull-right">
+									<?php if($status!=4){ echo $this->button(2,$id);}?>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-lg-12" >
+								<table style="width:100%" border="1">
+									<tr>
+										<td  colspan="<?php echo $size;?>">Invoice No : <b class="red"><?php echo "DGV/DI/12/".$supply_no; ?></b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+										Date : <b class="red"><?php echo $this->dateformat($supply_date); ?></b><br><br><br>
+										To...............................................<br>
+											.................................................<br>
+											.................................................<br><br><br></td>
+									</tr>
+
+								
+										<tr>
+											<th>#</th>
+											<th>Item</th>
+											<th>Unit</th>
+											<th>Quantity</th>
+											<th>Rate</th>
+											<th>Amount</th>
+											<?php if(!empty($spd) && $rep['item_class']==2):?>
+											<th>Mftg.Date</th>
+											<th>Exp.Date</th>
+											<?php endif;?>
+											<th>Remarks</th>
+										</tr>
+										<?php $sl = 1; $amount=0;
+											foreach($this->supplydObj->get(array('supply' => $id)) as $tdrow):
+													$qty = $tdrow['quantity'];
+													 $rate = $tdrow['rate'];
+											?>
+											<tr>
+												<td><?php echo $sl++; ?></td>
+												<td><?php echo $this->itemObj->getColumn($tdrow['item'],'name');?></td>
+												<td><?php echo $this->uomObj->getColumn($tdrow['uom'],'code');?></td>
+												<td><?php echo $tdrow['quantity'];?></td>
+												<td><?php echo $tdrow['rate'];?></td>
+												<td><?php echo number_format((float)$tdrow['total'], 2, '.', '');?></td>
+												<?php if($tdrow['item_class']==2):?>
+													<td><?php echo $tdrow['manufactured_date'];?></td>
+													<td><?php echo $tdrow['expiry_date'];?></td>
+												<?php endif;?>
+												<td><?php echo $tdrow['remarks'];?></td>
+											</tr>
+										<?php $amount+=$tdrow['total']; endforeach;?>
+										<tr >
+											<th></th>
+											<th></th>
+											<th></th>
+											<th></th>
+											<th>Grand Total :</th>
+											<th colspan="<?php echo $size-2;?>"><?php echo number_format((float)$amount, 2, '.', '');?> </th>
+										</tr>
+										<tr>
+											<td  colspan="<?php echo $size;?>">&nbsp;<br>&nbsp;<br>Amount In Words..................................................................<br>&nbsp;</td>
+										</tr>
+										<tr>
+											<td colspan="<?php echo $size-4;?>">CD Account No. <?php echo $com['account_no'];?><br>
+												Account Name:<?php echo $com['account_name'];?> <br>
+												<?php echo $this->bankObj->getColumn($com['bank'],'bank_code');?> Ltd. Thimphu Bhutan<br>
+												TPN NO.: <?php echo $com['tpn_no'];?>
+
+											</td>
+											<td rowspan="2" colspan="<?php echo $size-3;?>"  style="text-align:center;">&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br><b> Signature and Seal of Authorized Signatory</b></td>
+										</tr>
+										<tr>
+										<td colspan="<?php echo $size-4;?>">Email: <?php echo $com['email'];?><br>
+												Contact No. +975-<?php echo $com['contact_no'];?><br>
+												<?php echo $com['website'];?><br>
+											</td>
+										</tr>
+								</table>
+							</div>
+						</div>
+					</div> 
+					 <div class="row">
+						<div class="col-lg-7">
+						</div>
+						<div class="col-lg-5" style="text-align: right">
+							<?php if($po_status == '2'): ?>
+								
+								<a href="<?php echo $this->url('supply', array('action'=>'commitsupply', 'id'=>$id));?>" class="btn btn-danger"> <i class="fa fa-thumbs-o-up"></i> Commit </a>
+								<a href="<?php echo $this->url('supply', array('action'=>'editsupply', 'id'=>$id));?>" class="btn btn-info"> <i class="fa fa-pencil-square-o"></i> Edit </a>
+							<?php endif;?>
+						</div>
+					</div> 
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function () {
+		$('#print').gentcpdf({
+		content: '#print-content',
+		src:"<?php echo $this->url('print', array('action' => 'index'));?>",
+		orentation:"P",
+		size: 'A4',
+	});
+});
+
+</script>

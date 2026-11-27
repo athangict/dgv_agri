@@ -1,0 +1,202 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+  foreach($pproduct as $pd);
+?>
+<form id="form" method="post" action="<?php echo $this->url('pproduction', array('action' => 'editpproduction','id'=>$pd['id'])); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> Edit Post production Details</h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">
+			<div class="panel-body">  
+				<div class="row">
+					<div class="col-lg-12">
+                        <div class="col-lg-4">
+                            <div  class="form-group"> 
+                            <input type="hidden" name="product_id" id="product_id" value="<?php echo $pd['product'];?>">
+                            <label for="pd_date" class="control-label">Date</label>
+                                <div class="date input-group" id="pd_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                    <input class="form-control span2" name="date" id="pd_date" type="text" placeholder= "Date" value="<?php echo $pd['date'];?>" >
+                                    <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <!-- <label for="crop" class="control-label">Crop</label>
+                                <select id="crop" name="produccropt" class="form-control" data-placeholder="Select" >
+                                    <option value=""></option>	
+                                    <?php foreach ($item as $items): ?>
+                                        <option value="<?php echo $items['id'];?>" <?php echo ($pd['manure']==$items['id'])?'selected':'';?>>
+                                            <?php echo $items['name']; ?>
+                                        </option>
+                                    <?php endforeach; ?>								
+                                </select>  -->
+                                <label for="crop" class="control-label">Crop</label>
+									<select id="crop" name="crop" class="form-control" data-placeholder="Select" >
+										<option value=""></option>
+									</select>  
+                            </div>
+                        </div>
+						<div class="col-lg-4">
+                            <div  class="form-group"> 
+                            <label for="harvesting" class="control-label">Harvesting</label>
+                                <div class="date input-group" id="harvesting" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                    <input class="form-control span2" name="date" id="pd_date" type="text" placeholder= "harvesting" value="<?php echo $pd['harvesting'];?>" >
+                                    <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div  class="form-group"> 
+                            <label for="cleaning" class="control-label">Cleaning</label>
+                                <div class="date input-group" id="harvesting" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                    <input class="form-control span2" name="cleaning" id="cleaning" type="text" placeholder= "cleaning" value="<?php echo $pd['cleaning'];?>" >
+                                    <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div  class="form-group"> 
+                            <label for="grading" class="control-label">Grading</label>
+                                <div class="date input-group" id="grading" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                    <input class="form-control span2" name="grading" id="grading" type="text" placeholder= "grading" value="<?php echo $pd['grading'];?>" >
+                                    <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div  class="form-group"> 
+                            <label for="processing" class="control-label">Processing</label>
+                                <div class="date input-group" id="processing" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                    <input class="form-control span2" name="processing" id="processing" type="text" placeholder= "processing" value="<?php echo $pd['processing'];?>" >
+                                    <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+						<div class="col-lg-4">
+                            <div  class="form-group"> 
+                            <label for="packaging" class="control-label">Packaging</label>
+                                <div class="date input-group" id="packaging" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                    <input class="form-control span2" name="packaging" id="packaging" type="text" placeholder= "packaging" value="<?php echo $pd['packaging'];?>" >
+                                    <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+						<div class="col-lg-4">
+                            <div  class="form-group"> 
+                            <label for="storage" class="control-label">Storage</label>
+                                <div class="date input-group" id="storage" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+                                    <input class="form-control span2" name="storage" id="storage" type="text" placeholder= "storage" value="<?php echo $pd['storage'];?>" >
+                                    <span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="quantity" class="control-label">Quantity</label>
+                                <input type="text" class="form-control" name="quantity" id="quantity" value="<?php echo $pd['quantity'];?>" placeholder="Enter Quantity"/> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="damage" class="control-label">Damage</label>
+                                <input type="text" class="form-control" name="damage" id="damage" value="<?php echo $pd['damage'];?>"placeholder="Enter Damage"/> 
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="marketing" class="control-label">Marketing</label>
+                                <input type="text" class="form-control" name="marketing" id="marketing" value="<?php echo $pd['marketing'];?>"/> 
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label class="control-label" for="remarks">Remarks: </label>
+                                <textarea class="form-control" name="remarks" id="remarks"></textarea>
+                            </div>
+                        </div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+     <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="ace-icon fa fa-check"></i>Update</button>
+        <button type="button" class="btn btn-warning" onclick="window.location.href='<?= $this->url('pproduction', array('action' => 'index')); ?>'">
+            <i class="ace-icon fa fa-times"></i>Cancel
+        </button> 
+    </div>
+</form>
+<script type="text/javascript">	 
+$(function() {
+    $('#pd_date').datepicker();
+    // Initialize form validation
+    const fv = FormValidation.formValidation(document.getElementById('form'), {
+        fields: {
+            'name': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please Enter Farm Name'
+                    }
+                }
+            },
+            'activity': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select activity'
+                    }
+                }
+            },
+            'location': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select location'
+                    }
+                }
+            },
+            'quantity[]': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please provide quantity'
+                    }
+                }
+            },
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+        },
+    }).on('core.element.validated', function (e) {
+        if (e.valid) {
+            $('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+            $('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+        } else {
+            $('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+            $('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+        }
+    });
+
+    // Revalidate fields when they are changed
+    $('form select').chosen().change(function () {
+        fv.revalidateField($(this).attr('name'));
+    });
+
+    // Submit the form after validation
+    $('#form').on('submit', function (e) {
+        e.preventDefault(); // Prevent default form submission
+        fv.validate().then(function(status) {
+            if (status === 'Valid') {
+                document.getElementById('form').submit(); // Submit if validation passes
+            }
+        });
+    });
+});
+
+</script>
