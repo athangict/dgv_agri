@@ -31,7 +31,7 @@ services:
 
       DB_HOST: ${DB_HOST:?set DB_HOST}
       DB_PORT: ${DB_PORT:-3306}
-      DB_NAME: ${DB_NAME:-monal_agri}
+      DB_NAME: ${DB_NAME:-dgv_agri}
       DB_USER: ${DB_USER:?set DB_USER}
       DB_PASS: ${DB_PASS:?set DB_PASS}
 

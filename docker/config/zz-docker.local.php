@@ -22,7 +22,7 @@ return [
     'db' => [
         'dsn' => sprintf(
             'mysql:dbname=%s;host=%s;port=%s',
-            $env('DB_NAME', 'monal_agri'),
+            $env('DB_NAME', 'dgv_agri'),
             $env('DB_HOST', '127.0.0.1'),
             $env('DB_PORT', '3306')
         ),

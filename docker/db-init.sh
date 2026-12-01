@@ -1,6 +1,6 @@
 #!/bin/bash
 # LOCAL ONLY: import the full client dump into the local MariaDB.
-# The dump creates and selects the monal_agri database itself and already
+# The dump creates and selects the dgv_agri database itself and already
 # contains the `session` and `logins` tables. Unlike a --force import, any SQL
 # error stops the import and the container, so a broken dump is noticed.
 # After fixing the dump: docker compose down -v && docker compose up -d

@@ -4,7 +4,7 @@ Deployment files only. No PHP application code was changed.
 
 ## Local
 - Start: `docker compose up -d --build`, then open http://localhost:8082/
-- Uses its own local database (`monal_agri`, imported from
+- Uses its own local database (`dgv_agri`, imported from
   `data/updated_db.sql` on first start only). Mining and trading are separate.
 - SendGrid is blocked. Census, SSO and other outside calls are **not**
   blocked: do not use real CID numbers.
@@ -16,13 +16,13 @@ Deployment files only. No PHP application code was changed.
 2. Use the shared database server's **internal** host, port 3306, with agri's
    own database and user. Never use root, `dheyma` or another app's user:
    ```sql
-   CREATE DATABASE monal_agri CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+   CREATE DATABASE dgv_agri CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
    CREATE USER 'dgv_agri_app'@'%' IDENTIFIED BY '<new password>';
-   GRANT ALL PRIVILEGES ON `monal\_agri`.* TO 'dgv_agri_app'@'%';
+   GRANT ALL PRIVILEGES ON `dgv\_agri`.* TO 'dgv_agri_app'@'%';
    ```
 3. Import into an **empty** database only. The dump has `DROP TABLE`
    statements, so importing again deletes live data. Expect 328 tables and
-   20 users (dump committed in dc618d5).
+   20 users.
 4. Set the environment values in Dokploy, with "Create Environment File" on.
    `DB_PASS` and `INITIAL_DEFAULT_PASSWORD` are required and must be
    **different**. Never reuse passwords between apps.
